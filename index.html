@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Chloe Grade 4 Reviewer - 2nd Summative Test</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chloe Grade 4 Reviewer - 2nd Term Test</title>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -149,9 +149,15 @@
   main {
     position: relative;
     z-index: 1;
-    max-width: 540px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 20px 16px 40px;
+  }
+
+  #quiz-screen,
+  #results-screen {
+    max-width: 540px;
+    margin-inline: auto;
   }
 
   .screen { display: none; }
@@ -201,20 +207,31 @@
 
   .subject-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
     margin-bottom: 24px;
   }
 
   .subject-card {
+    appearance: none;
+    display: block;
+    width: 100%;
+    min-width: 0;
     background: var(--white);
     border: 3px solid var(--dark);
     border-radius: 16px;
     padding: 14px 10px 12px;
     box-shadow: var(--card-shadow);
     cursor: pointer;
+    color: var(--dark);
+    font: inherit;
     text-align: center;
     transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .subject-card:focus-visible {
+    outline: 3px solid var(--dark);
+    outline-offset: 3px;
   }
 
   .subject-card:hover {
@@ -230,6 +247,7 @@
   }
 
   .subject-card .sc-name {
+    display: block;
     font-family: 'Fredoka One', cursive;
     font-size: 0.95rem;
     color: var(--dark);
@@ -237,6 +255,7 @@
   }
 
   .subject-card .sc-desc {
+    display: block;
     font-size: 0.68rem;
     font-weight: 700;
     color: var(--muted);
@@ -257,15 +276,17 @@
   }
 
   .sc-mapeh    { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-color: #059669; }
+  .sc-science  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
   .sc-filipino { background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%); border-color: #dc2626; }
   .sc-english  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
   .sc-values   { background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%); border-color: #ca8a04; }
   .sc-hele     { background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); border-color: #9333ea; }
-  .sc-all      { background: linear-gradient(135deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
+  .sc-all      { grid-column: 2; background: linear-gradient(135deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
   .sc-all .sc-name { color: var(--white); }
   .sc-all .sc-desc { color: #e5e5e5; }
 
   .sc-mapeh .sc-count    { background: #059669; }
+  .sc-science .sc-count  { background: #2563eb; }
   .sc-filipino .sc-count { background: #dc2626; }
   .sc-english .sc-count  { background: #2563eb; }
   .sc-values .sc-count   { background: #ca8a04; }
@@ -497,11 +518,19 @@
   .tag-mental     { background: #f3e8ff; color: #6b21a8; }
   .tag-word       { background: #ffedd5; color: #c2410c; }
   .tag-medicine   { background: #ffe4e6; color: #be123c; }
+  .tag-science    { background: #dbeafe; color: #1d4ed8; }
   .tag-shape      { background: #f3e8ff; color: #6b21a8; }
   .tag-rhythm     { background: #e0f2fe; color: #0369a1; }
+  .tag-sound      { background: #cffafe; color: #0e7490; }
+  .tag-art        { background: #ffedd5; color: #c2410c; }
+  .tag-movement   { background: #ccfbf1; color: #0f766e; }
   .tag-pangabay   { background: #dcfce7; color: #15803d; }
-  .tag-aklat      { background: #ffedd5; color: #c2410c; }
   .tag-pandiwa    { background: #fee2e2; color: #b91c1c; }
+  .tag-nonverbal  { background: #ccfbf1; color: #0f766e; }
+  .tag-words      { background: #ffedd5; color: #c2410c; }
+  .tag-descriptive { background: #fce7f3; color: #9d174d; }
+  .tag-numeral    { background: #e0f2fe; color: #0369a1; }
+  .tag-visual     { background: #fef9c3; color: #a16207; }
   .tag-pronoun    { background: #cffafe; color: #0e7490; }
   .tag-antecedent { background: #e0e7ff; color: #3730a3; }
   .tag-values     { background: #fef9c3; color: #a16207; }
@@ -529,7 +558,6 @@
   .btn-start   { background: var(--green); color: var(--white); }
   .btn-next    { background: var(--blue); color: var(--white); margin-top: 16px; display: none; }
   .btn-next.show { display: block; }
-
   .q-header {
     display: flex;
     align-items: center;
@@ -749,6 +777,12 @@
     100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
   }
 
+  @media (max-width: 700px) {
+    main { max-width: 540px; }
+    .subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sc-all { grid-column: 1 / -1; justify-self: center; width: min(100%, 260px); }
+  }
+
   @media (max-width: 480px) {
     header { padding: 12px 14px 9px; }
 
@@ -791,6 +825,17 @@
 
   @media (max-width: 340px) {
     .version-grid { grid-template-columns: 1fr; }
+    .subject-grid { grid-template-columns: 1fr; }
+    .sc-all { grid-column: auto; width: 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 </style>
 </head>
@@ -809,10 +854,11 @@
 <header>
   <div class="header-top">
     <div class="header-title">
-      GRADE 4 REVIEWER
+      CHLOE
       <span class="mode-badge-chip" id="hdr-mode-chip">All Subjects</span>
     </div>
     <div class="header-controls">
+      <button class="sound-chip" id="main-menu-btn" type="button" onclick="returnToStart()" hidden>← Main Menu</button>
       <button class="sound-chip" id="sound-btn" onclick="toggleSound()">🔊 Sound ON</button>
       <div class="score-chip" id="score-chip">Score: 0</div>
     </div>
@@ -834,47 +880,53 @@
       </div>
       <h1 class="start-title">Chloe <span class="g4-pink">Grade 4</span> <span class="g4-blue">Reviewer</span></h1>
 
-      <div class="mode-select-title">
+      <h2 class="mode-select-title">
         <span>🎯</span> Choose a Subject:
-      </div>
+      </h2>
 
       <div class="subject-grid">
-        <div class="subject-card sc-mapeh" onclick="selectSubject('MAPEH')">
+        <button class="subject-card sc-science" type="button" onclick="selectSubject('Science')">
+          <span class="sc-icon">🔬</span>
+          <span class="sc-name">Science 4</span>
+          <span class="sc-desc">Life cycles • Ecosystems • Food chains</span>
+          <span class="sc-count">36 Questions</span>
+        </button>
+        <button class="subject-card sc-mapeh" type="button" onclick="selectSubject('MAPEH')">
           <span class="sc-icon">🎨</span>
-          <div class="sc-name">MAPEH 4</div>
-          <div class="sc-desc">Medicine • Shape • Rhythm</div>
-          <div class="sc-count">40 Questions</div>
-        </div>
-        <div class="subject-card sc-filipino" onclick="selectSubject('Filipino')">
-          <span class="sc-icon">🇵🇭</span>
-          <div class="sc-name">Filipino 4</div>
-          <div class="sc-desc">Pang-abay • Bahagi ng Aklat • Pandiwa</div>
-          <div class="sc-count">40 Questions</div>
-        </div>
-        <div class="subject-card sc-english" onclick="selectSubject('English')">
+          <span class="sc-name">MAPEH 4</span>
+          <span class="sc-desc">Melody • Painting • Movement • Safe Medicine</span>
+          <span class="sc-count">36 Questions</span>
+        </button>
+        <button class="subject-card sc-filipino" type="button" onclick="selectSubject('Filipino')">
+          <span class="sc-icon">📖</span>
+          <span class="sc-name">Filipino 4</span>
+          <span class="sc-desc">Filipino grammar and language practice</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
+        <button class="subject-card sc-english" type="button" onclick="selectSubject('English')">
           <span class="sc-icon">🔤</span>
-          <div class="sc-name">English 4</div>
-          <div class="sc-desc">Compound Pronouns • Antecedents</div>
-          <div class="sc-count">40 Questions</div>
-        </div>
-        <div class="subject-card sc-values" onclick="selectSubject('Values')">
+          <span class="sc-name">English 4</span>
+          <span class="sc-desc">Compound Pronouns • Antecedents</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
+        <button class="subject-card sc-values" type="button" onclick="selectSubject('Values')">
           <span class="sc-icon">💛</span>
-          <div class="sc-name">Values 4</div>
-          <div class="sc-desc">Aralin 4: Pagpapahalaga sa Pamilya</div>
-          <div class="sc-count">40 Questions</div>
-        </div>
-        <div class="subject-card sc-hele" onclick="selectSubject('HELE')">
+          <span class="sc-name">Values 4</span>
+          <span class="sc-desc">Aralin 4: Pagpapahalaga sa Pamilya</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
+        <button class="subject-card sc-hele" type="button" onclick="selectSubject('HELE')">
           <span class="sc-icon">🏠</span>
-          <div class="sc-name">HELE 4</div>
-          <div class="sc-desc">Posture • Hospitality • Clean House</div>
-          <div class="sc-count">40 Questions</div>
-        </div>
-        <div class="subject-card sc-all" onclick="selectSubject('ALL')">
+          <span class="sc-name">HELE 4</span>
+          <span class="sc-desc">Posture • Hospitality • Clean House</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
+        <button class="subject-card sc-all" type="button" onclick="selectSubject('ALL')">
           <span class="sc-icon">🏆</span>
-          <div class="sc-name">All Subjects</div>
-          <div class="sc-desc">Random 75 from all subjects</div>
-          <div class="sc-count">75 Questions • Shuffled</div>
-        </div>
+          <span class="sc-name">All Subjects</span>
+          <span class="sc-desc">Random 75 from all subjects</span>
+          <span class="sc-count">75 Questions • Shuffled</span>
+        </button>
       </div>
 
       <!-- ── HISTORY CARD ── -->
@@ -935,9 +987,25 @@ const catStyles = {
   'Types of Medicine':                  'tag-medicine',
   'Elements of Art: Shape':             'tag-shape',
   'Elements of Rhythm':                 'tag-rhythm',
+  'Stages in the Life Cycle of Humans': 'tag-science',
+  'Stages in the Life Cycle of Animals': 'tag-science',
+  'Stages in the Life Cycle of Plants': 'tag-science',
+  'Components of an Ecosystem':         'tag-science',
+  'Food Chain':                         'tag-science',
+  'Beneficial and Harmful Interactions Among Living Things': 'tag-science',
+  'Melodic Movement':                   'tag-rhythm',
+  'Vocal and Instrumental Sounds':      'tag-sound',
+  'Principle of Proportion':             'tag-shape',
+  'Process: Painting':                  'tag-art',
+  'Fundamental Movements Related to Rhythm': 'tag-movement',
+  'Medicine Misuse and Abuse':          'tag-medicine',
   'Pang-abay at Uri Nito':              'tag-pangabay',
-  'Mga Bahagi ng Aklat':                'tag-aklat',
   'Pandiwa at Aspekto':                 'tag-pandiwa',
+  'Mga Kilos na Di-Berbal':             'tag-nonverbal',
+  'Magkasingkahulugan at Magkasalungat': 'tag-words',
+  'Pang-uring Panlarawan at Kayarian Nito': 'tag-descriptive',
+  'Pang-uring Pamilang':                'tag-numeral',
+  'Elementong Biswal':                  'tag-visual',
   'Compound Personal Pronouns':         'tag-pronoun',
   'Pronouns & Antecedents':             'tag-antecedent',
   'Pagpapahalaga sa Pamilya':           'tag-values',
@@ -948,8 +1016,8 @@ const catStyles = {
 
 const badgeColors = ['#dcfce7','#dbeafe','#fce7f3','#fff3cd','#ede9fe','#fff7ed','#ffe4e6','#ccfbf1'];
 
-// Chloe - Grade 4 Reviewer - 2nd Summative Test
-// 40 questions per subject: MAPEH 4, Filipino 4, English 4, Values 4, HELE 4
+// Chloe - Grade 4 Reviewer - 2nd Term Test
+// 36 questions for Science and refreshed MAPEH; 40 for the other subjects.
 // The correct option is listed first; options are rotated when a quiz starts.
 const questions = [
   // ══════════ MAPEH 4 (40) ══════════
@@ -1340,90 +1408,90 @@ const questions = [
     exp: 'Ang "tuwing Sabado" ay nagsasaad kung kailan ginagawa ang kilos, kaya ito ay pamanahon.'
   },
 
-  // ── Mga Bahagi ng Aklat (12) ──
+  // ── Bagong Filipino 4 pointers (12) ──
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Saan makikita ang pamagat ng aklat, pangalan ng may-akda, at tagaguhit sa labas ng aklat?',
-    opts: ['Pabalat', 'Talaan ng Nilalaman', 'Glosari', 'Index'],
+    subj: 'Filipino', cat: 'Mga Kilos na Di-Berbal',
+    q: 'Ano ang kilos na di-berbal?',
+    opts: ['Pagpapahayag gamit ang kilos, ekspresyon ng mukha, o galaw ng katawan', 'Paggamit lamang ng mahahabang pangungusap', 'Pagsulat ng liham', 'Pag-awit ng isang kanta'],
     ans: 0,
-    exp: 'Ang pabalat ang panlabas na bahagi ng aklat kung saan nakasulat ang pamagat, may-akda, at ilustrador.'
+    exp: 'Ang kilos na di-berbal ay pagpapahayag ng mensahe nang hindi gumagamit ng salita.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Anong bahagi ng aklat ang naglalaman ng listahan ng mga aralin o kabanata kasama ang pahina?',
-    opts: ['Talaan ng Nilalaman', 'Talahulugan', 'Bibliograpiya', 'Pabalat'],
+    subj: 'Filipino', cat: 'Mga Kilos na Di-Berbal',
+    q: 'Alin ang halimbawa ng kilos na di-berbal?',
+    opts: ['Pagtango bilang pagsang-ayon', 'Pagsabi ng "oo" nang malakas', 'Pagsulat ng sagot sa papel', 'Pagbasa ng kuwento'],
     ans: 0,
-    exp: 'Ang Talaan ng Nilalaman ay tumutulong upang mabilis na mahanap ang aralin at ang pahina nito.'
+    exp: 'Ang pagtango ay nagpapahayag ng pagsang-ayon kahit walang binibigkas na salita.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Anong bahagi ng aklat ang nagbibigay ng kahulugan ng mga mahihirap na salita?',
-    opts: ['Talahulugan o Glosari', 'Talatuntunan o Index', 'Talaan ng Nilalaman', 'Katawan ng Aklat'],
+    subj: 'Filipino', cat: 'Mga Kilos na Di-Berbal',
+    q: 'Ano ang maaaring ipahiwatig ng nakangiting mukha?',
+    opts: ['Saya o pagiging palakaibigan', 'Matinding galit lamang', 'Pagkalito lamang', 'Pagkainip lamang'],
     ans: 0,
-    exp: 'Ang glosari o talahulugan ay listahan ng mga salita at ang kanilang kahulugan, nakaayos nang pa-alpabeto.'
+    exp: 'Karaniwang nagpapakita ng saya o pakikipagkaibigan ang ngiti, ngunit mahalaga ring unawain ang sitwasyon.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Anong bahagi ng aklat ang listahan ng mga paksa o pangalan sa dulo ng aklat, na nakaayos nang pa-alpabeto?',
-    opts: ['Talatuntunan o Index', 'Talahulugan o Glosari', 'Pahinang Pamagat', 'Bibliograpiya'],
+    subj: 'Filipino', cat: 'Magkasingkahulugan at Magkasalungat',
+    q: 'Aling salita ang kasingkahulugan ng "mabilis"?',
+    opts: ['Matulin', 'Mabagal', 'Mabigat', 'Mahina'],
     ans: 0,
-    exp: 'Ang index o talatuntunan ay tumutulong upang mabilis na mahanap ang isang paksa sa aklat.'
+    exp: 'Magkasingkahulugan ang mabilis at matulin dahil magkalapit ang kanilang kahulugan.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Anong bahagi ng aklat ang naglalaman ng listahan ng mga pinagkukunang aklat at website?',
-    opts: ['Bibliograpiya', 'Talaan ng Nilalaman', 'Glosari', 'Pabalat'],
+    subj: 'Filipino', cat: 'Magkasingkahulugan at Magkasalungat',
+    q: 'Ano ang kasalungat ng salitang "magaan"?',
+    opts: ['Mabigat', 'Banayad', 'Manipis', 'Maliit'],
     ans: 0,
-    exp: 'Ang bibliograpiya ay listahan ng mga sanggunian na ginamit ng may-akda.'
+    exp: 'Magkasalungat ang magaan at mabigat dahil magkaiba ang ipinahahayag nilang bigat.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Ano ang katawan ng aklat?',
-    opts: ['Ang bahaging naglalaman ng mga aralin at teksto', 'Ang panlabas na takip ng aklat', 'Ang listahan ng mga salita', 'Ang listahan ng mga sanggunian'],
+    subj: 'Filipino', cat: 'Pang-uring Panlarawan at Kayarian Nito',
+    q: 'Ano ang pang-uring panlarawan?',
+    opts: ['Salitang naglalarawan sa katangian ng tao, hayop, bagay, o lugar', 'Salitang nagsasaad ng kilos', 'Salitang pamalit sa pangngalan', 'Salitang nagsasaad ng bilang lamang'],
     ans: 0,
-    exp: 'Ang katawan ng aklat ang pinakamahalagang bahagi dahil dito matatagpuan ang mga aralin at impormasyon.'
+    exp: 'Inilalarawan ng pang-uring panlarawan ang anyo, kulay, laki, ugali, o iba pang katangian.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Ano ang pahinang pamagat?',
-    opts: ['Pahinang nagpapakita ng buong pamagat, may-akda, at tagalimbag', 'Listahan ng mga salita', 'Panlabas na takip', 'Listahan ng mga sanggunian'],
+    subj: 'Filipino', cat: 'Pang-uring Panlarawan at Kayarian Nito',
+    q: 'Alin sa mga salita ang pang-uring maylapi?',
+    opts: ['Mabango', 'Puti', 'Puting-puti', 'Balat-sibuyas'],
     ans: 0,
-    exp: 'Ang pahinang pamagat ay naglalaman ng buong pamagat ng aklat, may-akda, at tagalimbag o publisher.'
+    exp: 'May panlaping ma- ang salitang mabango, kaya ito ay pang-uring maylapi.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Saan makikita ang tagalimbag o publisher ng aklat?',
-    opts: ['Sa pahinang pamagat at pahina ng karapatang-ari', 'Sa glosari', 'Sa index', 'Sa bibliograpiya'],
+    subj: 'Filipino', cat: 'Pang-uring Panlarawan at Kayarian Nito',
+    q: 'Anong kayarian ng pang-uri ang salitang "puting-puti"?',
+    opts: ['Inuulit', 'Payak', 'Maylapi', 'Tambalan'],
     ans: 0,
-    exp: 'Ang tagalimbag ay nakasulat sa pahinang pamagat at sa pahina ng karapatang-ari.'
+    exp: 'Inuulit ang salitang puti upang bigyang-diin ang tindi ng kulay.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Ano ang spine ng aklat?',
-    opts: ['Ang gilid na nag-uugnay sa mga pahina at nagpapakita ng pamagat', 'Ang likod na larawan', 'Ang unang pahina ng aralin', 'Ang listahan ng mga salita'],
+    subj: 'Filipino', cat: 'Pang-uring Pamilang',
+    q: 'Sa pangungusap na "May limang lapis si Nena," alin ang pang-uring pamilang?',
+    opts: ['Limang', 'Lapis', 'Nena', 'May'],
     ans: 0,
-    exp: 'Ang spine ang gilid ng aklat na nag-uugnay sa mga pahina. Dito rin madalas nakasulat ang pamagat.'
+    exp: 'Ang limang ay nagsasaad ng dami ng lapis kaya ito ay pang-uring pamilang.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Ano ang nilalaman ng pahina ng karapatang-ari?',
-    opts: ['Petsa ng karapatang-ari at impormasyon ng tagalimbag', 'Mga aralin sa aklat', 'Kahulugan ng mga salita', 'Listahan ng mga paksa'],
+    subj: 'Filipino', cat: 'Pang-uring Pamilang',
+    q: 'Anong uri ng pang-uring pamilang ang salitang "ikaapat"?',
+    opts: ['Panunuran', 'Patakaran', 'Pamahagi', 'Palansak'],
     ans: 0,
-    exp: 'Ang pahina ng karapatang-ari ay naglalaman ng copyright date, tagalimbag, at iba pang legal na impormasyon.'
+    exp: 'Nagsasaad ng pagkakasunod-sunod o posisyon ang ikaapat kaya ito ay pang-uring pamilang na panunuran.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Bakit kapaki-pakinabang ang talaan ng nilalaman?',
-    opts: ['Upang mabilis na mahanap ang kabanata at pahina', 'Upang malaman ang kahulugan ng salita', 'Upang makita ang mga sanggunian', 'Upang mabilang ang mga larawan'],
+    subj: 'Filipino', cat: 'Elementong Biswal',
+    q: 'Ano ang halimbawa ng elementong biswal sa isang teksto?',
+    opts: ['Larawan, kulay, hugis, at simbolo', 'Pamagat at talata lamang', 'Mga pandiwa at pang-abay', 'Tunog at himig lamang'],
     ans: 0,
-    exp: 'Sa tulong ng talaan ng nilalaman, madaling hanapin ang aralin at ang pahina nito.'
+    exp: 'Ang larawan, kulay, hugis, at simbolo ay mga elementong nakikita na tumutulong maghatid ng impormasyon.'
   },
   {
-    subj: 'Filipino', cat: 'Mga Bahagi ng Aklat',
-    q: 'Alin sa mga bahagi ng aklat ang tumutulong upang malaman ang kahulugan ng mahihirap na salita?',
-    opts: ['Glosari', 'Index', 'Bibliograpiya', 'Pabalat'],
+    subj: 'Filipino', cat: 'Elementong Biswal',
+    q: 'Bakit ginagamit ang mga larawan at simbolo sa isang tekstong biswal?',
+    opts: ['Upang mas madaling maunawaan ang mensahe', 'Upang itago ang pangunahing ideya', 'Upang palitan ang lahat ng salita ng bilang', 'Upang gawing mas mahirap basahin ang teksto'],
     ans: 0,
-    exp: 'Ang glosari ay listahan ng mga salita at kahulugan nito.'
+    exp: 'Nakadaragdag ng impormasyon at tumutulong magpaliwanag ng mensahe ang mga larawan at simbolo.'
   },
 
   // ── Pandiwa at Aspekto Nito (14) ──
@@ -2385,6 +2453,138 @@ let activeQuestions = [];
 let activeSubject = 'ALL';
 let cur = 0, score = 0, answered = false;
 
+const mapehPointerCategories = new Set([
+  'Melodic Movement',
+  'Vocal and Instrumental Sounds',
+  'Principle of Proportion',
+  'Process: Painting',
+  'Fundamental Movements Related to Rhythm',
+  'Medicine Misuse and Abuse'
+]);
+
+function addTopicQuestions(subject, category, entries) {
+  questions.push(...entries.map(([q, answer, wrong1, wrong2, wrong3, exp]) => ({
+    subj: subject,
+    cat: category,
+    q,
+    opts: [answer, wrong1, wrong2, wrong3],
+    ans: 0,
+    exp
+  })));
+}
+
+addTopicQuestions('Science', 'Stages in the Life Cycle of Humans', [
+  ['Which sequence shows common human life stages in order?', 'Infant, child, adolescent, adult, older adult', 'Adult, infant, older adult, child, adolescent', 'Child, older adult, infant, adult, adolescent', 'Adolescent, infant, adult, child, older adult', 'People generally grow from infancy through childhood and adolescence into adulthood and older age.'],
+  ['Which stage usually comes after childhood?', 'Adolescence', 'Infancy', 'Older adulthood', 'Newborn stage', 'Adolescence usually follows childhood and comes before adulthood.'],
+  ['What is a baby in the earliest stage of life also called?', 'An infant', 'An adolescent', 'An adult', 'An older adult', 'An infant is a very young child in the earliest stage after birth.'],
+  ['What commonly happens during adolescence?', 'The body grows and changes as a person moves toward adulthood', 'A person returns to infancy', 'The body stops changing forever', 'A person becomes an older adult immediately', 'Adolescence is a period of growth and change between childhood and adulthood.'],
+  ['Which stage is usually the latest part of a human life cycle?', 'Older adulthood', 'Infancy', 'Early childhood', 'Adolescence', 'Older adulthood is a later stage in the human life cycle.'],
+  ['What happens as humans move through their life cycle?', 'They grow and change through different stages', 'They stay the same size and age', 'They change into a different animal', 'They skip every stage after infancy', 'Human life cycles include growth and changes from one stage to another.']
+]);
+
+addTopicQuestions('Science', 'Stages in the Life Cycle of Animals', [
+  ['Which sequence shows a butterfly life cycle?', 'Egg, caterpillar, chrysalis, adult butterfly', 'Egg, adult butterfly, caterpillar, chrysalis', 'Caterpillar, egg, adult butterfly, chrysalis', 'Chrysalis, caterpillar, egg, adult butterfly', 'A butterfly develops from an egg to a caterpillar, then a chrysalis, and finally an adult.'],
+  ['What hatches from a frog egg?', 'A tadpole', 'A chick', 'A caterpillar', 'A puppy', 'A tadpole is the young aquatic stage of a frog.'],
+  ['What hatches from a chicken egg?', 'A chick', 'A tadpole', 'A kitten', 'A caterpillar', 'A young chicken that hatches from an egg is called a chick.'],
+  ['How does a dog usually begin its life?', 'It is born live from its mother', 'It hatches from a hard-shelled egg', 'It grows inside a chrysalis', 'It begins as a seed', 'Dogs are mammals and give birth to live young.'],
+  ['What is the chrysalis in a butterfly life cycle?', 'The stage in which the caterpillar changes before becoming an adult', 'The first meal of an adult butterfly', 'The shell of a bird egg', 'The adult butterfly stage', 'Inside the chrysalis, the caterpillar changes into an adult butterfly.'],
+  ['Which statement about animal life cycles is true?', 'Different animals can have different life cycle stages', 'Every animal hatches from an egg', 'All young animals look exactly like adults', 'All animals pass through a chrysalis stage', 'Animal life cycles vary; not all animals hatch from eggs or pass through metamorphosis.']
+]);
+
+addTopicQuestions('Science', 'Stages in the Life Cycle of Plants', [
+  ['What is germination?', 'The beginning of a seed growing into a new plant', 'The drying of a mature leaf', 'The movement of pollen between animals', 'The breaking down of a dead animal', 'Germination begins when a seed starts to grow and sprout.'],
+  ['What is a seedling?', 'A young plant that has recently sprouted', 'A mature plant with many fruits', 'A seed that has not started to grow', 'A plant with no roots or stem', 'A seedling is a young plant growing from a germinated seed.'],
+  ['What can a mature flowering plant produce?', 'Seeds that can grow into new plants', 'Chicks that hatch from eggs', 'Tadpoles that live in water', 'Caterpillars that form a chrysalis', 'Many mature plants make flowers and seeds as part of their life cycle.'],
+  ['What is pollination?', 'The transfer of pollen to a flower so seeds can form', 'The movement of a seed into the soil by wind', 'The first sprout growing from a seed', 'The process of a leaf making shade', 'Pollination helps flowering plants produce seeds.'],
+  ['Why might a plant spread its seeds away from itself?', 'To help new plants grow in other places', 'To turn seeds into animals', 'To stop the seeds from growing', 'To make the parent plant move', 'Seed dispersal can carry seeds to places where new plants may grow.'],
+  ['Which things help most young plants grow?', 'Water, sunlight, air, and suitable nutrients', 'Only darkness and dry soil', 'Plastic, paint, and metal', 'Only loud sounds', 'Plants need water, light, air, and nutrients to grow well.']
+]);
+
+addTopicQuestions('Science', 'Components of an Ecosystem', [
+  ['What is an ecosystem?', 'Living things and nonliving parts interacting in an area', 'A group made only of rocks', 'A place containing only one animal', 'A list of weather words', 'An ecosystem includes living organisms and the nonliving surroundings they interact with.'],
+  ['Which is a biotic component of an ecosystem?', 'A tree', 'Sunlight', 'A rock', 'Water', 'Biotic components are living things, such as plants and animals.'],
+  ['Which is an abiotic component of an ecosystem?', 'Sunlight', 'A bird', 'A mushroom', 'A grass plant', 'Abiotic components are nonliving parts, such as sunlight, water, air, and rocks.'],
+  ['Which organism is a producer in an ecosystem?', 'A green plant that makes its own food', 'A rabbit that eats grass', 'A hawk that eats other animals', 'A mushroom that breaks down dead matter', 'Plants are producers because they make their own food, usually using sunlight.'],
+  ['What do decomposers do?', 'Break down dead organisms and return nutrients to the environment', 'Make sunlight', 'Turn rocks into animals', 'Stop all plants from growing', 'Decomposers such as fungi and bacteria break down dead material and recycle nutrients.'],
+  ['Which organism is a consumer?', 'A rabbit that eats plants', 'A grass plant making its own food', 'A rock beside a pond', 'Sunlight reaching a leaf', 'Consumers get energy by eating plants or other animals.']
+]);
+
+addTopicQuestions('Science', 'Food Chain', [
+  ['Which food chain is in a sensible order?', 'Grass, grasshopper, frog, snake', 'Snake, grass, frog, grasshopper', 'Frog, snake, grasshopper, grass', 'Grasshopper, grass, snake, frog', 'A grasshopper can eat grass, a frog can eat a grasshopper, and a snake can eat a frog.'],
+  ['What do arrows in a food chain show?', 'The direction energy moves from food to the organism that eats it', 'The direction animals walk', 'The size of each organism', 'The age of each plant', 'Arrows point from the food toward the organism receiving energy.'],
+  ['What is usually at the beginning of a food chain?', 'A producer such as a green plant', 'A top predator', 'A decomposer only', 'A nonliving rock', 'Food chains commonly begin with producers that capture energy and make food.'],
+  ['What kind of consumer is a rabbit that eats grass?', 'A herbivore', 'A carnivore', 'A decomposer', 'A producer', 'A herbivore is an animal that eats plants.'],
+  ['In the chain grass, mouse, snake, which animal eats the mouse?', 'The snake', 'The grass', 'The mouse', 'The sunlight', 'The snake receives energy by eating the mouse.'],
+  ['What could happen if all the plants disappeared from a food chain?', 'Plant-eating animals would lose an important food source', 'All animals would become producers', 'Predators would have unlimited food', 'The Sun would stop shining', 'Plants support food chains by providing food and energy for many consumers.']
+]);
+
+addTopicQuestions('Science', 'Beneficial and Harmful Interactions Among Living Things', [
+  ['How do bees and flowering plants often help each other?', 'Bees get nectar while helping pollinate flowers', 'Bees eat the roots and destroy every plant', 'Flowers build nests for bees', 'Neither organism is affected', 'Bees can get food from flowers and help move pollen between them.'],
+  ['How can a tick affect a dog?', 'The tick feeds on the dog and may harm it', 'The tick gives the dog sunlight', 'The dog pollinates the tick', 'The tick makes food for the dog', 'A tick is a parasite that benefits while its host may be harmed.'],
+  ['Which is an example of a predator-prey interaction?', 'An owl catching a mouse for food', 'A flower receiving sunlight', 'A seed resting on soil', 'A rock beside a stream', 'A predator hunts and eats prey; an owl may hunt a mouse.'],
+  ['Two plants growing close together compete for sunlight. What kind of interaction is this?', 'Competition', 'Pollination', 'Decomposition', 'Hibernation', 'Plants may compete when they need the same limited resources, such as sunlight.'],
+  ['How can decomposers benefit an ecosystem?', 'They break down dead matter and recycle nutrients', 'They prevent every seed from sprouting', 'They remove all water from soil', 'They turn living plants into rocks', 'Decomposers return nutrients from dead matter to the environment.'],
+  ['Why can mosquitoes be harmful to people?', 'They bite people and can spread some diseases', 'They make food for people', 'They pollinate every crop', 'They clean the air by eating rocks', 'Mosquito bites can be harmful, and some mosquitoes can spread disease.']
+]);
+
+addTopicQuestions('MAPEH', 'Melodic Movement', [
+  ['What is melody?', 'A series of pitches arranged to make a tune', 'A list of dance costumes', 'The loudness of a single drum', 'A pattern of painted shapes', 'Melody is a sequence of pitches that forms the tune of a song.'],
+  ['What happens to a melody that moves upward in pitch?', 'It ascends', 'It descends', 'It stays silent', 'It changes into a painting', 'An ascending melody moves from lower pitches to higher pitches.'],
+  ['What happens to a melody that moves downward in pitch?', 'It descends', 'It ascends', 'It repeats one loud beat', 'It has no pitches', 'A descending melody moves from higher pitches to lower pitches.'],
+  ['If a melody repeats the same note several times, how does its pitch move?', 'It stays on the same pitch', 'It rises every time', 'It falls every time', 'It changes into rhythm only', 'Repeated notes keep the same pitch even when their duration or volume changes.'],
+  ['What is stepwise melodic movement?', 'Moving between nearby pitches one step at a time', 'Jumping between very distant pitches only', 'Repeating a drum beat', 'Making every note silent', 'Stepwise movement uses neighboring pitches in sequence.'],
+  ['What does melodic contour describe?', 'The way a melody rises, falls, or repeats', 'The color of an instrument', 'The number of singers in a choir', 'The speed of a painter', 'Melodic contour is the overall shape made by changes in pitch.']
+]);
+
+addTopicQuestions('MAPEH', 'Vocal and Instrumental Sounds', [
+  ['Which sound is vocal?', 'A person singing a melody', 'A drum being tapped', 'A flute being played', 'A guitar being strummed', 'Vocal sounds are made with the human voice, including singing.'],
+  ['Which sound is instrumental?', 'A drum being played', 'A child speaking', 'A choir singing', 'A person humming', 'Instrumental sounds are produced by musical instruments.'],
+  ['Which instrument makes an instrumental sound when played?', 'A violin', 'A singer', 'A speaker reading aloud', 'A group humming', 'A violin is an instrument, so its played sound is instrumental.'],
+  ['What kind of sound does a choir make when it sings?', 'Vocal sound', 'Instrumental sound only', 'A sound made by paint', 'A sound made by silence', 'A choir uses human voices, so its singing is vocal.'],
+  ['A singer performs with a guitar. Which sounds are heard?', 'Vocal and instrumental sounds', 'Only vocal sounds', 'Only instrumental sounds', 'No musical sounds', 'The singer provides vocal sound and the guitar provides instrumental sound.'],
+  ['Which choice is an example of an instrumental sound?', 'A flute playing a tune', 'A person whispering', 'A child laughing', 'A group singing', 'A flute is a musical instrument, so playing it creates instrumental sound.']
+]);
+
+addTopicQuestions('MAPEH', 'Principle of Proportion', [
+  ['What does proportion mean in art?', 'The size relationship between parts of an artwork and the whole', 'The repeated beat in a song', 'The use of only warm colors', 'The roughness of a painted surface', 'Proportion describes how the sizes of parts relate to one another and to the whole.'],
+  ['Which drawing is more likely to show realistic proportion?', 'A person whose head and body sizes look naturally related', 'A person with a head larger than the whole body', 'A tiny cup beside a huge spoon for no reason', 'A tree with roots above its leaves', 'Realistic proportion keeps the sizes of parts in believable relation.'],
+  ['When drawing a bowl of fruit, what helps show good proportion?', 'Draw the fruit sizes in relation to the bowl', 'Make every fruit larger than the bowl', 'Draw the bowl as a thin line', 'Ignore how objects compare in size', 'The sizes of the fruit should make sense compared with the bowl.'],
+  ['Why should an artist compare the sizes of parts while drawing?', 'To keep the parts looking balanced in relation to the whole', 'To make every object the same color', 'To remove all details', 'To make the paper heavier', 'Comparing sizes helps an artist maintain proportion across the artwork.'],
+  ['What may happen when one part of a realistic drawing is much too large?', 'The proportion may look incorrect', 'The paper becomes a musical instrument', 'The drawing gains a steady beat', 'The colors automatically become brighter', 'A part that is too large compared with the rest can make the proportion look wrong.'],
+  ['How can you enlarge a drawing and keep its proportion?', 'Enlarge each part by the same scale', 'Enlarge only one small part', 'Stretch the width but not the height', 'Change the size of every part differently', 'Scaling all parts consistently preserves their size relationships.']
+]);
+
+addTopicQuestions('MAPEH', 'Process: Painting', [
+  ['What is a good first step before painting?', 'Choose a subject and prepare the needed materials', 'Leave paint containers open on the floor', 'Paint without looking at the paper', 'Put away all brushes before starting', 'Planning the subject and preparing materials helps the painting process go smoothly.'],
+  ['What can an artist do before adding paint?', 'Make a light sketch of the subject', 'Wash the finished painting', 'Throw away the paper', 'Mix every color with water first', 'A light sketch can guide where the main shapes will go.'],
+  ['When painting a scene, what is often helpful to paint before small details?', 'The broad background areas', 'The artist name on the back', 'The smallest highlight only', 'The frame around the paper', 'Painting larger background areas first can make it easier to add details later.'],
+  ['What should you do when changing to a different paint color?', 'Rinse the brush so the colors do not mix unintentionally', 'Wipe the brush on a classmate paper', 'Leave the brush in the paint', 'Throw the brush away', 'Rinsing a brush between colors helps keep the new color clean.'],
+  ['What should you do after finishing a watercolor painting?', 'Let it dry before stacking or storing it', 'Fold it while the paint is wet', 'Rub the paint off with a dry brush', 'Put it face down on another painting', 'Allowing paint to dry helps prevent smears and damage.'],
+  ['How should painting materials be cared for after use?', 'Clean the brushes and store materials safely', 'Leave paint on every brush', 'Pour leftover paint into a sink without permission', 'Scatter the supplies around the room', 'Cleaning and storing supplies properly helps them stay useful and keeps the area safe.']
+]);
+
+addTopicQuestions('MAPEH', 'Fundamental Movements Related to Rhythm', [
+  ['Which is a locomotor movement?', 'Walking from one place to another', 'Bending while staying in one spot', 'Twisting the waist in place', 'Stretching both arms while standing still', 'Locomotor movements travel from one location to another.'],
+  ['Which is a non-locomotor movement?', 'Stretching in place', 'Running across the room', 'Skipping to a new spot', 'Hopping forward', 'Non-locomotor movements are done without traveling from one place to another.'],
+  ['How can you show a steady beat with your body?', 'Clap evenly along with the music', 'Clap at random and ignore the music', 'Stop moving whenever the beat sounds', 'Speak over every note', 'Clapping evenly helps show the regular pulse of the music.'],
+  ['If you take one step for each beat, what are you matching?', 'Your movement to the rhythm', 'Your movement to the painting color', 'Your movement to the room temperature', 'Your movement to the page number', 'Matching each step to a beat connects movement with rhythm.'],
+  ['Which is an example of a fundamental locomotor movement?', 'Galloping across an open space', 'Bending forward in place', 'Turning the head while seated', 'Stretching one arm upward', 'Galloping is a traveling movement.'],
+  ['What should you do when performing rhythmic movements with classmates?', 'Keep enough space so everyone can move safely', 'Push through the group to move faster', 'Close your eyes while running', 'Ignore the music and the people nearby', 'Keeping safe space helps prevent collisions during movement activities.']
+]);
+
+addTopicQuestions('MAPEH', 'Medicine Misuse and Abuse', [
+  ['What is a safe way to use medicine?', 'Follow the label and an adult or health professional instructions', 'Take extra doses whenever you want', 'Use medicine because a friend offered it', 'Mix different medicines without asking', 'Medicine should only be used as directed by a trusted adult or health professional.'],
+  ['Why should you never share prescription medicine?', 'It was prescribed for a specific person and can harm someone else', 'It always tastes bad', 'It works only when shared', 'It becomes a vitamin when shared', 'A medicine and its dose are chosen for a particular person and condition.'],
+  ['Which action is medicine misuse?', 'Taking more than the directed dose', 'Reading the label with an adult', 'Using a medicine as prescribed', 'Asking a trusted adult before taking medicine', 'Taking more than directed can be dangerous and is a form of misuse.'],
+  ['Why is taking medicine for fun or to feel different dangerous?', 'It can harm the body and may cause poisoning', 'It makes every medicine safer', 'It means the medicine is being used correctly', 'It prevents all illnesses', 'Using medicine for a nonmedical reason can cause serious harm.'],
+  ['What should you do if you find expired medicine at home?', 'Tell an adult so it can be handled safely', 'Take it to see if it still works', 'Give it to a friend', 'Hide it in your school bag', 'An adult can help dispose of expired medicine safely.'],
+  ['What should you do if you accidentally take the wrong medicine?', 'Tell a trusted adult immediately', 'Wait quietly and take another dose', 'Give the rest to a friend', 'Try to make yourself vomit without help', 'Tell an adult immediately so they can get appropriate help.']
+]);
+
+const activeQuestionPool = questions.filter(question =>
+  question.subj !== 'MAPEH' || mapehPointerCategories.has(question.cat)
+);
+
 // The correct option is written first in the question bank. Rotating the
 // options keeps the answer position varied while preserving the answer key.
 function prepareQuizQuestions(pool) {
@@ -2411,10 +2611,10 @@ function selectSubject(subj) {
   activeSubject = subj;
   let pool;
   if (subj === 'ALL') {
-    pool = shuffleQuestions(questions).slice(0, 75);
+    pool = shuffleQuestions(activeQuestionPool).slice(0, 75);
     document.getElementById('hdr-mode-chip').textContent = 'All Subjects';
   } else {
-    pool = questions.filter(q => q.subj === subj);
+    pool = activeQuestionPool.filter(q => q.subj === subj);
     document.getElementById('hdr-mode-chip').textContent = subj;
   }
   activeQuestions = prepareQuizQuestions(pool);
@@ -2427,6 +2627,7 @@ function startQuiz() {
   document.getElementById('start-screen').classList.remove('active');
   document.getElementById('results-screen').classList.remove('active');
   document.getElementById('quiz-screen').classList.add('active');
+  document.getElementById('main-menu-btn').hidden = false;
   loadQ();
 }
 
@@ -2689,6 +2890,7 @@ renderHistory();
 
 function showResults() {
   document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('main-menu-btn').hidden = true;
   document.getElementById('results-screen').classList.add('active');
   document.getElementById('progress-fill').style.width = '100%';
 
@@ -2724,9 +2926,14 @@ function restartQuizCurrent() {
 
 function returnToStart() {
   document.getElementById('quiz-screen').classList.remove('active');
+  document.getElementById('main-menu-btn').hidden = true;
   document.getElementById('results-screen').classList.remove('active');
   document.getElementById('start-screen').classList.add('active');
   document.getElementById('progress-fill').style.width = '0%';
+  activeSubject = 'ALL';
+  score = 0;
+  document.getElementById('hdr-mode-chip').textContent = 'All Subjects';
+  document.getElementById('score-chip').textContent = 'Score: 0';
   renderHistory();
 }
 
