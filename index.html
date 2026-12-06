@@ -276,6 +276,7 @@
   }
 
   .sc-mapeh    { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-color: #059669; }
+  .sc-math     { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%); border-color: #ea580c; }
   .sc-science  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
   .sc-filipino { background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%); border-color: #dc2626; }
   .sc-english  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
@@ -286,6 +287,7 @@
   .sc-all .sc-desc { color: #e5e5e5; }
 
   .sc-mapeh .sc-count    { background: #059669; }
+  .sc-math .sc-count     { background: #ea580c; }
   .sc-science .sc-count  { background: #2563eb; }
   .sc-filipino .sc-count { background: #dc2626; }
   .sc-english .sc-count  { background: #2563eb; }
@@ -519,6 +521,8 @@
   .tag-word       { background: #ffedd5; color: #c2410c; }
   .tag-medicine   { background: #ffe4e6; color: #be123c; }
   .tag-science    { background: #dbeafe; color: #1d4ed8; }
+  .tag-math       { background: #ffedd5; color: #c2410c; }
+  .tag-english    { background: #e0e7ff; color: #3730a3; }
   .tag-shape      { background: #f3e8ff; color: #6b21a8; }
   .tag-rhythm     { background: #e0f2fe; color: #0369a1; }
   .tag-sound      { background: #cffafe; color: #0e7490; }
@@ -906,19 +910,25 @@
         <button class="subject-card sc-english" type="button" onclick="selectSubject('English')">
           <span class="sc-icon">🔤</span>
           <span class="sc-name">English 4</span>
-          <span class="sc-desc">Compound Pronouns • Antecedents</span>
-          <span class="sc-count">40 Questions</span>
+          <span class="sc-desc">Possessives • Pronouns • Adjectives</span>
+          <span class="sc-count">55 Questions</span>
         </button>
         <button class="subject-card sc-values" type="button" onclick="selectSubject('Values')">
           <span class="sc-icon">💛</span>
           <span class="sc-name">Values 4</span>
-          <span class="sc-desc">Aralin 4: Pagpapahalaga sa Pamilya</span>
-          <span class="sc-count">40 Questions</span>
+          <span class="sc-desc">Yunit 2 • Aralin 1–4</span>
+          <span class="sc-count">56 Questions</span>
         </button>
         <button class="subject-card sc-hele" type="button" onclick="selectSubject('HELE')">
           <span class="sc-icon">🏠</span>
           <span class="sc-name">HELE 4</span>
           <span class="sc-desc">Posture • Hospitality • Clean House</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
+        <button class="subject-card sc-math" type="button" onclick="selectSubject('Math')">
+          <span class="sc-icon">➗</span>
+          <span class="sc-name">Math 4</span>
+          <span class="sc-desc">Multiplication • Division • Estimation</span>
           <span class="sc-count">40 Questions</span>
         </button>
         <button class="subject-card sc-all" type="button" onclick="selectSubject('ALL')">
@@ -999,6 +1009,20 @@ const catStyles = {
   'Process: Painting':                  'tag-art',
   'Fundamental Movements Related to Rhythm': 'tag-movement',
   'Medicine Misuse and Abuse':          'tag-medicine',
+  'Possessive Nouns':                   'tag-english',
+  'Adjectives':                         'tag-english',
+  'Comparison of Adjectives':           'tag-english',
+  'Yunit 2 Values Review':               'tag-values',
+  'Multiplying 4-Digit by 3-Digit Numbers': 'tag-math',
+  'Multiplication with Regrouping':     'tag-math',
+  'Multiplying Numbers with Zeroes':    'tag-math',
+  'Multiplying 2-Digit by 1-to-3-Digit Numbers': 'tag-math',
+  'Estimating Products':                'tag-math',
+  'Division without Remainder':         'tag-math',
+  'Division with Remainders':           'tag-math',
+  'Division by Multiples of 10, 100, and 1000': 'tag-math',
+  'Estimating Quotients':               'tag-math',
+  'Numerical Expressions':              'tag-math',
   'Pang-abay at Uri Nito':              'tag-pangabay',
   'Pandiwa at Aspekto':                 'tag-pandiwa',
   'Mga Kilos na Di-Berbal':             'tag-nonverbal',
@@ -1017,7 +1041,7 @@ const catStyles = {
 const badgeColors = ['#dcfce7','#dbeafe','#fce7f3','#fff3cd','#ede9fe','#fff7ed','#ffe4e6','#ccfbf1'];
 
 // Chloe - Grade 4 Reviewer - 2nd Term Test
-// 36 questions for Science and refreshed MAPEH; 40 for the other subjects.
+// Science and MAPEH have 36 questions each; English 55, Values 56, Math 40.
 // The correct option is listed first; options are rotated when a quiz starts.
 const questions = [
   // ══════════ MAPEH 4 (40) ══════════
@@ -2579,6 +2603,119 @@ addTopicQuestions('MAPEH', 'Medicine Misuse and Abuse', [
   ['Why is taking medicine for fun or to feel different dangerous?', 'It can harm the body and may cause poisoning', 'It makes every medicine safer', 'It means the medicine is being used correctly', 'It prevents all illnesses', 'Using medicine for a nonmedical reason can cause serious harm.'],
   ['What should you do if you find expired medicine at home?', 'Tell an adult so it can be handled safely', 'Take it to see if it still works', 'Give it to a friend', 'Hide it in your school bag', 'An adult can help dispose of expired medicine safely.'],
   ['What should you do if you accidentally take the wrong medicine?', 'Tell a trusted adult immediately', 'Wait quietly and take another dose', 'Give the rest to a friend', 'Try to make yourself vomit without help', 'Tell an adult immediately so they can get appropriate help.']
+]);
+
+addTopicQuestions('English', 'Possessive Nouns', [
+  ["Which sentence uses a possessive noun correctly?", "The girl’s backpack is blue.", "The girls backpack is blue.", "The girls’s backpack is blue.", "The girl backpack’s is blue.", "Add an apostrophe and s to show that one girl owns the backpack."],
+  ["Which is the correct possessive form of ‘the dogs’?", "the dogs’", "the dog’s", "the dogs’s", "the doges’", "For a regular plural noun ending in s, place the apostrophe after the s."],
+  ["Complete the sentence: ‘The ________ nest was high in the tree.’", "bird’s", "birds", "birds’s", "birdes", "The apostrophe and s show that the nest belongs to one bird."],
+  ["Which phrase means that a lunch belongs to more than one student?", "the students’ lunches", "the student’s lunches", "the students lunches", "the students’s lunch", "Students is a plural noun ending in s, so its possessive form takes an apostrophe after the s."],
+  ["Which sentence shows that a classroom belongs to one teacher?", "The teacher’s classroom is tidy.", "The teachers classroom is tidy.", "The teachers’ classroom is tidy.", "The teacher classroom’s is tidy.", "The teacher’s shows that the classroom belongs to one teacher."]
+]);
+
+addTopicQuestions('English', 'Adjectives', [
+  ["Which word is the adjective in ‘The fluffy kitten slept’?", "fluffy", "kitten", "slept", "the", "Fluffy describes the kitten, so it is an adjective."],
+  ["Which adjective describes the number of books in ‘I borrowed three books’?", "three", "borrowed", "books", "I", "Three tells how many books, so it describes the noun books."],
+  ["Choose the adjective in ‘We walked along a narrow path.’", "narrow", "walked", "along", "path", "Narrow describes the kind of path."],
+  ["Which sentence contains an adjective describing color?", "Lena wore a green hat.", "Lena wore a hat yesterday.", "Lena wore her hat outside.", "Lena wore the hat quickly.", "Green describes the color of the hat."],
+  ["What does an adjective usually do?", "Describe a noun or pronoun", "Show an action", "Join two sentences", "Replace a punctuation mark", "Adjectives describe nouns or pronouns by giving details such as size, color, or number."]
+]);
+
+addTopicQuestions('English', 'Comparison of Adjectives', [
+  ["Which word completes the comparison: ‘A whale is ________ than a dolphin’?", "larger", "largest", "large", "more largest", "Use the comparative form larger to compare two animals."],
+  ["What is the superlative form of ‘small’?", "smallest", "smaller", "more small", "most smaller", "Smallest compares one item with a group and shows the greatest degree."],
+  ["Choose the correct form: ‘This road is ________ than the old road.’", "wider", "widest", "wide", "most widest", "Wider is the comparative form used to compare two roads."],
+  ["Which phrase correctly compares three runners?", "the fastest runner", "the faster runner", "more fast runner", "fast runner than", "The superlative fastest identifies one runner as having the greatest speed in the group."],
+  ["Which sentence uses an adjective to compare two things?", "My bag is heavier than yours.", "My bag is the heaviest of all.", "My bag is heavy.", "My bag carries books.", "Heavier is the comparative form and compares two bags."]
+]);
+
+addTopicQuestions('Values', 'Yunit 2 Values Review', [
+  ["A classmate drops a stack of books. What is a helpful response?", "Offer to help pick them up.", "Laugh and walk away.", "Hide one of the books.", "Tell everyone not to help.", "Offering help shows kindness and concern for another person."],
+  ["You promised to return a borrowed book today. What should you do?", "Return it as promised and take care of it.", "Keep it without telling the owner.", "Give it to someone else.", "Say you never borrowed it.", "Keeping a promise and caring for borrowed property show responsibility and honesty."],
+  ["Your group disagrees about how to finish a project. What should you do?", "Listen to each idea and agree on a fair plan.", "Shout until everyone follows your idea.", "Stop helping the group.", "Blame one classmate.", "Listening and choosing a fair plan helps a group work together."],
+  ["You accidentally break a family member’s pencil. What is the responsible action?", "Tell them honestly and offer to make it right.", "Hide the broken pencil.", "Blame someone else.", "Pretend nothing happened.", "Taking responsibility means being honest about a mistake and trying to correct it."],
+  ["A new pupil is sitting alone. How can you show kindness?", "Invite the pupil to join your activity.", "Tell others to avoid the pupil.", "Make fun of the pupil.", "Take the pupil’s seat.", "Including someone who is alone is a considerate and welcoming action."],
+  ["You find a wallet in the classroom. What should you do?", "Give it to the teacher or school office.", "Keep the money inside.", "Hide it in your bag.", "Leave it where someone could take it.", "Turning in lost property helps return it to its owner and shows honesty."],
+  ["Why should family members share household responsibilities?", "Everyone can help care for the home.", "One person should always do every task.", "Tasks should be left unfinished.", "Helping means no one needs to cooperate.", "Sharing suitable tasks shows cooperation and care for the family."],
+  ["A friend tells you a different opinion. What is a respectful response?", "Listen without insulting the friend.", "Interrupt and call the idea silly.", "Refuse to let the friend speak.", "Spread a rumor about the friend.", "Respect includes listening politely even when people do not agree."],
+  ["You see litter near the school garden. What can you do?", "Put it in the proper bin if it is safe to do so.", "Kick it toward the plants.", "Add more litter.", "Leave it beside a nearby bin.", "Caring for shared places means disposing of litter properly."],
+  ["Your sibling is having trouble with homework. What is a caring response?", "Offer encouragement and help explain what you know.", "Tear up the homework.", "Tell the sibling to give up.", "Make fun of the mistake.", "Encouragement and patient help show care for a family member."],
+  ["What should you do when you make a mistake during a group task?", "Admit it and help fix the problem.", "Blame the newest group member.", "Hide the materials.", "Quit without telling anyone.", "Honesty and responsibility help the group solve problems."],
+  ["A neighbor is carrying groceries. What is a considerate action?", "Ask politely if they would like help.", "Block the path.", "Take a bag without asking and run.", "Make the neighbor carry everything as a joke.", "Offering help politely shows concern while respecting the neighbor’s choice."],
+  ["Why is it important to say thank you when someone helps you?", "It shows gratitude for the person’s kindness.", "It makes the helper owe you more.", "It hides that you received help.", "It proves you did all the work alone.", "Thanking someone is a simple way to show gratitude."],
+  ["Two classmates both want to use the same classroom material. What is a fair solution?", "Take turns using it.", "Grab it and refuse to share.", "Break it so neither can use it.", "Hide it from the teacher.", "Taking turns gives both classmates a fair chance."],
+  ["You hear someone being teased. What is a safe and helpful response?", "Support the person and tell a trusted adult.", "Join in with the teasing.", "Share the teasing online.", "Tell the person they deserve it.", "Supporting the person and involving a trusted adult can help stop hurtful behavior safely."],
+  ["What does cooperation mean?", "Working together respectfully toward a shared goal.", "Doing the opposite of every group decision.", "Letting one person do all the work.", "Taking credit for another person’s work.", "Cooperation means contributing and working respectfully with others."]
+]);
+
+addTopicQuestions('Math', 'Multiplying 4-Digit by 3-Digit Numbers', [
+  ["What is 1,234 × 123?", "151,782", "151,872", "152,782", "141,782", "1,234 × 123 = 123,400 + 24,680 + 3,702 = 151,782."],
+  ["What is 2,405 × 112?", "269,360", "268,360", "279,360", "269,306", "2,405 × 112 = 240,500 + 28,860 = 269,360."],
+  ["What is 3,126 × 204?", "637,704", "637,074", "627,704", "647,704", "3,126 × 204 = 625,200 + 12,504 = 637,704."],
+  ["What is 4,015 × 231?", "927,465", "927,645", "937,465", "927,456", "4,015 × 231 = 803,000 + 120,450 + 4,015 = 927,465."]
+]);
+
+addTopicQuestions('Math', 'Multiplication with Regrouping', [
+  ["What is 348 × 27?", "9,396", "9,306", "8,396", "9,936", "348 × 27 = 6,960 + 2,436 = 9,396."],
+  ["What is 576 × 48?", "27,648", "27,468", "26,648", "28,648", "576 × 48 = 23,040 + 4,608 = 27,648."],
+  ["What is 1,276 × 35?", "44,660", "44,560", "43,660", "45,660", "1,276 × 35 = 38,280 + 6,380 = 44,660."],
+  ["What is 2,348 × 26?", "61,048", "60,148", "61,408", "62,048", "2,348 × 26 = 46,960 + 14,088 = 61,048."]
+]);
+
+addTopicQuestions('Math', 'Multiplying Numbers with Zeroes', [
+  ["What is 4,208 × 30?", "126,240", "12,624", "126,024", "136,240", "4,208 × 3 = 12,624; multiplying by 30 gives 126,240."],
+  ["What is 3,056 × 400?", "1,222,400", "122,240", "1,220,400", "1,232,400", "3,056 × 4 = 12,224; multiplying by 400 gives 1,222,400."],
+  ["What is 7,020 × 50?", "351,000", "35,100", "350,100", "361,000", "7,020 × 5 = 35,100; multiplying by 50 gives 351,000."],
+  ["What is 6,300 × 200?", "1,260,000", "126,000", "1,206,000", "1,360,000", "63 × 2 = 126, then account for the zeroes to get 1,260,000."]
+]);
+
+addTopicQuestions('Math', 'Multiplying 2-Digit by 1-to-3-Digit Numbers', [
+  ["What is 24 × 7?", "168", "158", "178", "148", "24 × 7 = 140 + 28 = 168."],
+  ["What is 36 × 42?", "1,512", "1,502", "1,612", "1,412", "36 × 42 = 1,440 + 72 = 1,512."],
+  ["What is 58 × 126?", "7,308", "7,208", "7,380", "6,308", "58 × 126 = 5,800 + 1,160 + 348 = 7,308."],
+  ["What is 73 × 205?", "14,965", "14,695", "15,965", "14,956", "73 × 205 = 14,600 + 365 = 14,965."]
+]);
+
+addTopicQuestions('Math', 'Estimating Products', [
+  ["Estimate 48 × 21 by rounding to the nearest ten.", "About 1,000", "About 100", "About 500", "About 2,000", "Round 48 to 50 and 21 to 20; 50 × 20 = 1,000."],
+  ["Estimate 192 × 31 using compatible rounded numbers.", "About 6,000", "About 600", "About 3,000", "About 60,000", "Round 192 to 200 and 31 to 30; 200 × 30 = 6,000."],
+  ["Estimate 4,278 × 19 by rounding to 4,000 × 20.", "About 80,000", "About 8,000", "About 40,000", "About 800,000", "Using the rounded factors gives 4,000 × 20 = 80,000."],
+  ["Estimate 63 × 398 by rounding to 60 × 400.", "About 24,000", "About 2,400", "About 20,000", "About 240,000", "Using the rounded factors gives 60 × 400 = 24,000."]
+]);
+
+addTopicQuestions('Math', 'Division without Remainder', [
+  ["What is 864 ÷ 12?", "72", "62", "74", "82", "12 × 72 = 864, so 864 ÷ 12 = 72."],
+  ["What is 1,248 ÷ 16?", "78", "68", "76", "88", "16 × 78 = 1,248, so the quotient is 78."],
+  ["What is 2,520 ÷ 35?", "72", "62", "70", "82", "35 × 72 = 2,520, so 2,520 ÷ 35 = 72."],
+  ["What is 4,368 ÷ 24?", "182", "172", "180", "192", "24 × 182 = 4,368, so the quotient is 182."]
+]);
+
+addTopicQuestions('Math', 'Division with Remainders', [
+  ["What is 157 ÷ 12?", "13 R1", "12 R13", "13 R2", "14 R1", "12 × 13 = 156, with 1 left over."],
+  ["What is 329 ÷ 15?", "21 R14", "20 R29", "22 R1", "21 R4", "15 × 21 = 315, and 329 − 315 = 14."],
+  ["What is 1,004 ÷ 25?", "40 R4", "39 R29", "41 R4", "40 R14", "25 × 40 = 1,000, with 4 left over."],
+  ["What is 987 ÷ 32?", "30 R27", "29 R59", "31 R5", "30 R7", "32 × 30 = 960, and 987 − 960 = 27."]
+]);
+
+addTopicQuestions('Math', 'Division by Multiples of 10, 100, and 1000', [
+  ["What is 5,600 ÷ 70?", "80", "8", "800", "70", "Cancel one zero from both numbers: 560 ÷ 7 = 80."],
+  ["What is 48,000 ÷ 600?", "80", "8", "800", "8,000", "Cancel two zeroes from both numbers: 480 ÷ 6 = 80."],
+  ["What is 324,000 ÷ 9,000?", "36", "32", "360", "3.6", "Cancel three zeroes from both numbers: 324 ÷ 9 = 36."],
+  ["What is 72,000 ÷ 80?", "900", "90", "9,000", "800", "Cancel one zero from both numbers: 7,200 ÷ 8 = 900."]
+]);
+
+addTopicQuestions('Math', 'Estimating Quotients', [
+  ["Estimate 398 ÷ 8 using 400 ÷ 8.", "About 50", "About 5", "About 40", "About 500", "398 is close to 400, and 400 ÷ 8 = 50."],
+  ["Estimate 1,246 ÷ 21 using 1,200 ÷ 20.", "About 60", "About 6", "About 600", "About 40", "Using compatible numbers gives 1,200 ÷ 20 = 60."],
+  ["Estimate 4,910 ÷ 49 using 4,900 ÷ 50.", "About 98", "About 9.8", "About 980", "About 49", "4,900 ÷ 50 = 98, so the quotient is about 98."],
+  ["Estimate 7,980 ÷ 81 using 8,000 ÷ 80.", "About 100", "About 10", "About 1,000", "About 80", "8,000 ÷ 80 = 100, so the quotient is about 100."]
+]);
+
+addTopicQuestions('Math', 'Numerical Expressions', [
+  ["Evaluate 12 + 6 × 4.", "36", "72", "24", "18", "Multiply first: 6 × 4 = 24; then add 12 to get 36."],
+  ["Evaluate (18 + 6) ÷ 3.", "8", "10", "14", "6", "Evaluate the parentheses first: 18 + 6 = 24; then 24 ÷ 3 = 8."],
+  ["Evaluate 48 ÷ 6 + 7 × 3.", "29", "45", "31", "14", "Do division and multiplication first: 48 ÷ 6 = 8 and 7 × 3 = 21; then 8 + 21 = 29."],
+  ["Evaluate 100 − 24 ÷ 4 × 3.", "82", "94", "76", "19", "Divide and multiply from left to right: 24 ÷ 4 = 6, 6 × 3 = 18; then 100 − 18 = 82."]
 ]);
 
 const activeQuestionPool = questions.filter(question =>
