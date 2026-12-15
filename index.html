@@ -963,11 +963,11 @@
 <dialog class="profile-dialog" id="profile-dialog" aria-label="Profile selection">
   <p>Select a profile to continue.</p>
   <div class="profile-grid">
-    <button class="profile-button" id="profile-chloe" type="button" autofocus onclick="selectProfile('Chloe')">
+    <button class="profile-button" id="profile-chloe" type="button" aria-pressed="false" autofocus onclick="selectProfile('Chloe')">
       Chloe<span>7 subjects available</span>
     </button>
-    <button class="profile-button" id="profile-aliezah" type="button" onclick="selectProfile('Aliezah')">
-      Aliezah<span>No subjects assigned</span>
+    <button class="profile-button" id="profile-aliezah" type="button" aria-pressed="false" onclick="selectProfile('Aliezah')">
+      Aliezah<span>3 subjects available</span>
     </button>
   </div>
 </dialog>
@@ -1041,8 +1041,13 @@
         </button>
       </div>
 
-      <!-- ── HISTORY CARD ── -->
-      <div class="history-wrap">
+      </div>
+      <div id="aliezah-subject-content" hidden>
+        <h2 class="mode-select-title"><span>🎯</span> Choose a Subject:</h2>
+        <div class="subject-grid">
+        </div>
+      </div>
+      <div class="history-wrap" id="profile-history-wrap" hidden>
         <div class="history-header">
           <h3><span>📜</span> Quiz Score History</h3>
           <button class="btn-clear-history" onclick="clearHistory()">Clear History 🗑️</button>
@@ -1050,11 +1055,6 @@
         <div class="history-list" id="history-list">
           <div class="history-empty">No quiz history recorded yet. Complete a quiz to track your scores! 🚀</div>
         </div>
-      </div>
-      </div>
-      <div class="profile-empty" id="aliezah-empty" hidden>
-        <strong>No subjects yet</strong>
-        Aliezah's profile is ready. Subjects can be assigned here later.
       </div>
       </div>
     </div>
@@ -2598,12 +2598,13 @@ function selectProfile(profile) {
   document.getElementById('profile-menu-btn').textContent = 'Change Profile';
   document.getElementById('profile-content').hidden = false;
   document.getElementById('chloe-subject-content').hidden = profile !== 'Chloe';
-  document.getElementById('aliezah-empty').hidden = profile !== 'Aliezah';
+  document.getElementById('aliezah-subject-content').hidden = profile !== 'Aliezah';
+  document.getElementById('profile-history-wrap').hidden = false;
   document.getElementById('profile-chloe').setAttribute('aria-pressed', String(profile === 'Chloe'));
   document.getElementById('profile-aliezah').setAttribute('aria-pressed', String(profile === 'Aliezah'));
   document.getElementById('start-profile-name').textContent = profile;
   document.getElementById('header-profile-name').textContent = profile.toUpperCase();
-  document.getElementById('hdr-mode-chip').textContent = profile === 'Chloe' ? 'All Subjects' : 'No Subjects';
+  document.getElementById('hdr-mode-chip').textContent = profile === 'Chloe' ? 'All Subjects' : '3 Subjects';
   document.getElementById('score-chip').textContent = 'Score: 0';
   renderHistory();
 }
@@ -2622,9 +2623,10 @@ const mapehPointerCategories = new Set([
   'Medicine Misuse and Abuse'
 ]);
 
-function addTopicQuestions(subject, category, entries) {
+function addTopicQuestions(subject, category, entries, profile = 'Chloe') {
   questions.push(...entries.map(([q, answer, wrong1, wrong2, wrong3, exp]) => ({
     subj: subject,
+    profile,
     cat: category,
     q,
     opts: [answer, wrong1, wrong2, wrong3],
@@ -2881,15 +2883,17 @@ function shuffleQuestions(pool) {
 }
 
 function selectSubject(subj) {
-  if (activeProfile !== 'Chloe') return;
+  if (!activeProfile) return;
   activeSubject = subj;
   let pool;
   if (subj === 'ALL') {
-    pool = shuffleQuestions(activeQuestionPool).slice(0, 75);
+    if (activeProfile !== 'Chloe') return;
+    pool = shuffleQuestions(activeQuestionPool.filter(question => (question.profile || 'Chloe') === activeProfile)).slice(0, 75);
     document.getElementById('hdr-mode-chip').textContent = 'All Subjects';
   } else {
-    pool = activeQuestionPool.filter(q => q.subj === subj);
-    document.getElementById('hdr-mode-chip').textContent = subj;
+    pool = activeQuestionPool.filter(q => q.subj === subj && (q.profile || 'Chloe') === activeProfile);
+    if (pool.length === 0) return;
+    document.getElementById('hdr-mode-chip').textContent = subj === 'AP' ? 'Araling Panlipunan' : subj;
   }
   activeQuestions = prepareQuizQuestions(pool);
   startQuiz();
@@ -3216,7 +3220,7 @@ function returnToStart() {
   document.getElementById('progress-fill').style.width = '0%';
   activeSubject = 'ALL';
   score = 0;
-  document.getElementById('hdr-mode-chip').textContent = activeProfile === 'Aliezah' ? 'No Subjects' : 'All Subjects';
+  document.getElementById('hdr-mode-chip').textContent = activeProfile === 'Aliezah' ? '3 Subjects' : 'All Subjects';
   document.getElementById('score-chip').textContent = 'Score: 0';
   renderHistory();
 }
