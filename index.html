@@ -160,12 +160,16 @@
     margin-inline: auto;
   }
 
+  #quiz-screen { max-width: 620px; }
+
   .screen { display: none; }
   .screen.active { display: block; }
 
   .start-wrap {
     text-align: center;
-    padding: 10px 0 20px;
+    max-width: 900px;
+    margin-inline: auto;
+    padding: 12px 0 24px;
     animation: popIn 0.5s cubic-bezier(.68,-0.55,.27,1.55);
   }
 
@@ -178,8 +182,8 @@
     display: flex;
     justify-content: center;
     gap: 12px;
-    font-size: 3rem;
-    margin-bottom: 10px;
+    font-size: 3.2rem;
+    margin-bottom: 8px;
     animation: wiggle 2s ease-in-out infinite;
   }
 
@@ -189,10 +193,11 @@
 
   .start-title {
     font-family: 'Fredoka One', cursive;
-    font-size: 1.6rem;
+    font-size: 2rem;
     color: var(--dark);
     line-height: 1.15;
-    margin-bottom: 4px;
+    margin-bottom: 12px;
+    text-wrap: balance;
   }
 
   .g4-pink { color: var(--pink); }
@@ -294,8 +299,8 @@
   .subject-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-    margin-bottom: 24px;
+    gap: 16px;
+    margin-bottom: 26px;
   }
 
   .subject-card {
@@ -303,16 +308,27 @@
     display: block;
     width: 100%;
     min-width: 0;
+    min-height: 164px;
+    position: relative;
+    overflow: hidden;
     background: var(--white);
-    border: 3px solid var(--dark);
-    border-radius: 16px;
-    padding: 14px 10px 12px;
-    box-shadow: var(--card-shadow);
+    border: 2px solid var(--subject-accent, var(--dark));
+    border-radius: 18px;
+    padding: 18px 14px 15px;
+    box-shadow: 0 5px 0 rgba(45,45,45,0.16);
     cursor: pointer;
     color: var(--dark);
     font: inherit;
     text-align: center;
     transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 7px;
+    background: var(--subject-accent, var(--dark));
   }
 
   .subject-card:focus-visible {
@@ -326,49 +342,53 @@
   }
 
   .subject-card .sc-icon {
-    font-size: 1.7rem;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 8px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.7);
+    font-size: 2rem;
     line-height: 1;
-    display: block;
-    margin-bottom: 4px;
   }
 
   .subject-card .sc-name {
     display: block;
     font-family: 'Fredoka One', cursive;
-    font-size: 0.95rem;
+    font-size: 1.05rem;
     color: var(--dark);
     margin-bottom: 2px;
   }
 
   .subject-card .sc-desc {
     display: block;
-    font-size: 0.68rem;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--muted);
     line-height: 1.3;
     min-height: 2.6em;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .subject-card .sc-count {
     display: inline-block;
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     font-weight: 800;
     color: var(--white);
-    padding: 4px 9px;
-    border: 2px solid var(--dark);
-    border-radius: 10px;
-    box-shadow: 2px 2px 0 var(--dark);
+    padding: 5px 11px;
+    border: 1px solid rgba(45,45,45,0.35);
+    border-radius: 999px;
   }
 
-  .sc-mapeh    { background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%); border-color: #059669; }
-  .sc-math     { background: linear-gradient(135deg, #ffffff 0%, #fff7ed 100%); border-color: #ea580c; }
-  .sc-science  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
-  .sc-filipino { background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%); border-color: #dc2626; }
-  .sc-english  { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); border-color: #2563eb; }
-  .sc-values   { background: linear-gradient(135deg, #ffffff 0%, #fefce8 100%); border-color: #ca8a04; }
-  .sc-hele     { background: linear-gradient(135deg, #ffffff 0%, #faf5ff 100%); border-color: #9333ea; }
-  .sc-all      { grid-column: 2; background: linear-gradient(135deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
+  .sc-mapeh    { --subject-accent: #059669; background: linear-gradient(145deg, #ffffff 0%, #ecfdf5 100%); }
+  .sc-math     { --subject-accent: #ea580c; background: linear-gradient(145deg, #ffffff 0%, #fff7ed 100%); }
+  .sc-science  { --subject-accent: #2563eb; background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%); }
+  .sc-filipino { --subject-accent: #dc2626; background: linear-gradient(145deg, #ffffff 0%, #fef2f2 100%); }
+  .sc-english  { --subject-accent: #2563eb; background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%); }
+  .sc-values   { --subject-accent: #ca8a04; background: linear-gradient(145deg, #ffffff 0%, #fefce8 100%); }
+  .sc-hele     { --subject-accent: #9333ea; background: linear-gradient(145deg, #ffffff 0%, #faf5ff 100%); }
+  .sc-all      { --subject-accent: #ff9a3c; grid-column: 2; background: linear-gradient(145deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
   .sc-all .sc-name { color: var(--white); }
   .sc-all .sc-desc { color: #e5e5e5; }
 
@@ -390,6 +410,238 @@
     display: flex;
     align-items: center;
     gap: 6px;
+  }
+
+  .round-picker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 22px;
+    padding: 14px;
+    border: 2px solid var(--dark);
+    border-radius: 14px;
+    background: var(--white);
+    box-shadow: var(--card-shadow);
+    text-align: left;
+  }
+
+  .round-picker-label {
+    font-family: 'Fredoka One', cursive;
+    font-size: 0.95rem;
+  }
+
+  .round-options {
+    display: flex;
+    gap: 8px;
+  }
+
+  .round-option {
+    min-width: 62px;
+    min-height: 44px;
+    padding: 7px 10px;
+    border: 2px solid var(--dark);
+    border-radius: 12px;
+    background: #f4f4f4;
+    color: var(--dark);
+    cursor: pointer;
+    font: 800 0.82rem 'Nunito', sans-serif;
+  }
+
+  .round-option[aria-pressed="true"] {
+    background: var(--yellow);
+    box-shadow: 2px 2px 0 var(--dark);
+  }
+
+  .round-option:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  .quest-kicker {
+    display: inline-block;
+    margin-bottom: 5px;
+    padding: 5px 12px;
+    border: 2px solid var(--dark);
+    border-radius: 999px;
+    background: var(--yellow);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0;
+  }
+
+  .quest-hud {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 0 0 12px;
+  }
+
+  .quest-stat {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 2px solid var(--dark);
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.12);
+    font-weight: 900;
+    font-size: 0.8rem;
+  }
+
+  .quest-stat.buddy-stat { font-size: 1.25rem; }
+  .quest-stat.streak-stat { background: #fff3cd; }
+  .quest-stat.points-stat { background: #dcfce7; }
+
+  .progress-track { position: relative; }
+
+  .progress-runner {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    z-index: 1;
+    font-size: 1.35rem;
+    line-height: 1;
+    transform: translate(-45%, -58%);
+    transition: left 0.45s ease;
+  }
+
+  .quest-dialog {
+    width: min(560px, calc(100vw - 28px));
+    max-width: none;
+    max-height: calc(100dvh - 28px);
+    margin: auto;
+    padding: 24px;
+    overflow: auto;
+    border: 3px solid var(--dark);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--dark);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+  }
+
+  .quest-dialog[open] { display: block; }
+  .quest-dialog:modal { overscroll-behavior: contain; }
+  .quest-dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(25,32,35,0.62);
+    backdrop-filter: blur(4px);
+  }
+
+  .quest-dialog h2 {
+    margin-bottom: 5px;
+    font: 1.5rem 'Fredoka One', cursive;
+  }
+
+  .board-note {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  .leaderboard-list {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .leaderboard-row {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+    padding: 9px 12px;
+    border: 2px solid var(--dark);
+    border-radius: 12px;
+    background: var(--white);
+  }
+
+  .leaderboard-rank {
+    font: 1.35rem 'Fredoka One', cursive;
+    text-align: center;
+  }
+
+  .leaderboard-name { font-weight: 900; }
+  .leaderboard-detail { color: var(--muted); font-size: 0.72rem; font-weight: 700; }
+  .leaderboard-points { white-space: nowrap; font-weight: 900; }
+
+  .leaderboard-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .leaderboard-actions button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--dark);
+    border-radius: 12px;
+    background: var(--white);
+    color: var(--dark);
+    cursor: pointer;
+    font: 800 0.8rem 'Nunito', sans-serif;
+  }
+
+  .leaderboard-actions .reset-board { background: #ffe4e6; }
+
+  .home-actions { margin: 0 auto 18px; }
+
+  .quest-action {
+    width: 100%;
+    min-height: 52px;
+    padding: 11px 16px;
+    border: 2px solid var(--dark);
+    border-radius: 14px;
+    background: var(--dark);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.18);
+    color: var(--white);
+    cursor: pointer;
+    font: 1rem 'Fredoka One', cursive;
+  }
+
+  .result-stars {
+    margin: 8px 0;
+    color: var(--yellow);
+    font-size: 2rem;
+    text-shadow: 1px 2px 0 var(--dark);
+  }
+
+  .result-points {
+    margin: 0 0 14px;
+    font: 1.1rem 'Fredoka One', cursive;
+    color: #15803d;
+  }
+
+  .quest-action:focus-visible,
+  .leaderboard-actions button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+  }
+
+  @media (pointer: coarse) {
+    .quest-action,
+    .leaderboard-actions button,
+    .round-option { min-height: 48px; }
+    .subject-card,
+    .opt-btn { min-height: 56px; }
+  }
+
+  @media (max-width: 480px) {
+    .round-picker { align-items: flex-start; }
+    .round-options { width: 100%; }
+    .round-option { flex: 1; }
+    .quest-hud { gap: 6px; }
+    .quest-stat { padding-inline: 9px; font-size: 0.72rem; }
+    .quest-dialog { padding: 18px; }
   }
 
   .version-grid {
@@ -652,6 +904,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
     margin-bottom: 14px;
   }
 
@@ -670,15 +923,16 @@
     padding: 4px 10px;
     border-radius: 20px;
     border: 2px solid var(--dark);
+    text-align: right;
   }
 
   .q-card {
     background: var(--white);
-    border: 2.5px solid var(--dark);
-    border-radius: 18px;
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: var(--card-shadow);
+    border: 2px solid #287c7a;
+    border-radius: 20px;
+    padding: 24px 22px;
+    margin-bottom: 18px;
+    box-shadow: 0 6px 0 rgba(40,124,122,0.2);
     animation: slideIn 0.35s cubic-bezier(.68,-0.55,.27,1.55);
     position: relative;
   }
@@ -689,27 +943,29 @@
   }
 
   .q-text {
-    font-size: 1rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--dark);
-    line-height: 1.55;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
 
   .options {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
   }
 
   .opt-btn {
     width: 100%;
+    min-height: 60px;
     background: var(--white);
-    border: 2.5px solid var(--dark);
-    border-radius: 14px;
-    padding: 13px 14px;
+    border: 2px solid #4d5865;
+    border-radius: 16px;
+    padding: 14px 16px;
     text-align: left;
     font-family: 'Nunito', sans-serif;
-    font-size: 0.9rem;
+    font-size: 0.98rem;
     font-weight: 700;
     color: var(--dark);
     cursor: pointer;
@@ -717,7 +973,8 @@
     align-items: center;
     gap: 12px;
     transition: transform 0.1s, box-shadow 0.1s, background 0.2s;
-    box-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+    line-height: 1.45;
+    box-shadow: 0 3px 0 rgba(45,45,45,0.12);
   }
 
   .opt-btn:not(:disabled):hover {
@@ -728,7 +985,7 @@
   .opt-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 1px 1px 0 rgba(0,0,0,0.1); }
 
   .opt-letter {
-    width: 32px; height: 32px;
+    width: 36px; height: 36px;
     border-radius: 50%;
     background: var(--bg);
     border: 2px solid var(--dark);
@@ -873,6 +1130,28 @@
     .sc-all { grid-column: 1 / -1; justify-self: center; width: min(100%, 260px); }
   }
 
+  @media (max-width: 540px) {
+    .subject-grid { grid-template-columns: 1fr; gap: 10px; }
+
+    .subject-card {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      align-items: center;
+      gap: 2px 12px;
+      min-height: 96px;
+      padding: 13px 14px;
+      text-align: left;
+    }
+
+    .subject-card::before { inset: 0 auto 0 0; width: 6px; height: auto; }
+    .subject-card .sc-icon { grid-column: 1; grid-row: 1 / 4; width: 44px; height: 44px; margin: 0; font-size: 1.8rem; }
+    .subject-card .sc-name { grid-column: 2; grid-row: 1; align-self: end; font-size: 1rem; }
+    .subject-card .sc-desc { grid-column: 2; grid-row: 2; min-height: 0; margin: 0 0 4px; font-size: 0.76rem; }
+    .subject-card .sc-count { grid-column: 2; grid-row: 3; justify-self: start; }
+    .sc-all { grid-column: auto; justify-self: stretch; width: 100%; }
+  }
+
   @media (max-width: 480px) {
     header { padding: 12px 14px 9px; }
 
@@ -903,7 +1182,10 @@
       white-space: nowrap;
     }
 
-    .q-text { font-size: 1.05rem; }
+    .q-card { padding: 20px 16px; margin-bottom: 16px; }
+    .q-text { font-size: 1.08rem; }
+    .opt-btn { padding: 13px 12px; gap: 10px; }
+    .cat-badge { max-width: 62%; line-height: 1.35; }
 
     .q-header,
     .history-header {
@@ -957,6 +1239,7 @@
   </div>
   <div class="progress-track">
     <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    <span class="progress-runner" id="progress-runner" aria-hidden="true">🐰</span>
   </div>
 </header>
 
@@ -964,10 +1247,10 @@
   <p>Select a profile to continue.</p>
   <div class="profile-grid">
     <button class="profile-button" id="profile-chloe" type="button" aria-pressed="false" autofocus onclick="selectProfile('Chloe')">
-      Chloe<span>7 subjects available</span>
+      🐰 Chloe<span>7 subjects available</span>
     </button>
     <button class="profile-button" id="profile-aliezah" type="button" aria-pressed="false" onclick="selectProfile('Aliezah')">
-      Aliezah<span>3 subjects available</span>
+      🐱 Aliezah<span>3 subjects available</span>
     </button>
   </div>
 </dialog>
@@ -982,8 +1265,17 @@
         <span>✏️</span>
         <span>🌟</span>
       </div>
-      <h1 class="start-title"><span id="start-profile-name">Profile</span></h1>
+      <span class="quest-kicker">A little adventure in learning</span>
+      <h1 class="start-title"><span id="start-profile-name">Profile</span>'s Quiz Quest</h1>
       <div id="profile-content" hidden>
+      <div class="round-picker" role="group" aria-label="Choose quiz round length">
+        <span class="round-picker-label">Pick your round</span>
+        <div class="round-options">
+          <button class="round-option" type="button" data-round-size="10" aria-pressed="true" onclick="setRoundSize(10)">Quick 10</button>
+          <button class="round-option" type="button" data-round-size="20" aria-pressed="false" onclick="setRoundSize(20)">Big 20</button>
+          <button class="round-option" type="button" data-round-size="0" aria-pressed="false" onclick="setRoundSize(0)">Full</button>
+        </div>
+      </div>
       <div id="chloe-subject-content" hidden>
 
       <h2 class="mode-select-title">
@@ -1074,12 +1366,20 @@
           <div class="history-empty">No quiz history recorded yet. Complete a quiz to track your scores! 🚀</div>
         </div>
       </div>
+      <div class="home-actions">
+        <button class="quest-action" type="button" onclick="openLeaderboard()">🏆 Scoreboard</button>
+      </div>
       </div>
     </div>
   </div>
 
   <!-- ── QUIZ SCREEN ── -->
   <div class="screen" id="quiz-screen">
+    <div class="quest-hud" aria-live="polite">
+      <span class="quest-stat buddy-stat" id="quiz-buddy" aria-label="Quiz buddy">🐰</span>
+      <span class="quest-stat streak-stat" id="streak-chip">✨ Ready!</span>
+      <span class="quest-stat points-stat" id="points-chip">⭐ 0</span>
+    </div>
     <div class="q-header">
       <div class="q-badge" id="q-badge" style="background:#dcfce7;">Q1 / 75</div>
       <span class="cat-badge tag-noregroup" id="cat-badge">Multiplication without Regrouping</span>
@@ -1103,6 +1403,8 @@
         <div class="score-out" id="score-out">out of 75</div>
       </div>
       <p class="result-tagline" id="result-tagline">Great job!</p>
+      <div class="result-stars" id="result-stars" aria-label="Stars earned">☆☆☆</div>
+      <p class="result-points" id="result-points">⭐ 0 points</p>
       <div class="breakdown-row">
         <div class="bd-card c"><span class="bd-num" id="r-c">0</span><span class="bd-label">✅ Correct</span></div>
         <div class="bd-card w"><span class="bd-num" id="r-w">0</span><span class="bd-label">❌ Wrong</span></div>
@@ -1111,12 +1413,24 @@
       
       <div class="restart-btn-group">
         <button class="btn btn-start" onclick="restartQuizCurrent()">Try Again 🔄</button>
+        <button class="btn" id="practice-mistakes-btn" style="background:#fff3cd; color:#7c2d12;" onclick="practiceMissedQuestions()" hidden>Practice my mistakes</button>
+        <button class="btn" style="background:#dcfce7; color:#166534;" onclick="openLeaderboard()">🏆 Scoreboard</button>
         <button class="btn" style="background:#ede9fe; color:#6d28d9;" onclick="returnToStart()">Choose Another Subject ⚙️</button>
       </div>
     </div>
   </div>
 
 </main>
+
+<dialog class="quest-dialog" id="leaderboard-dialog" aria-labelledby="leaderboard-title">
+  <h2 id="leaderboard-title">🏆 Local Scoreboard</h2>
+  <p class="board-note">Best scores saved on this device</p>
+  <ol class="leaderboard-list" id="leaderboard-list"></ol>
+  <div class="leaderboard-actions">
+    <button class="reset-board" type="button" onclick="resetLeaderboard()">Reset board</button>
+    <button type="button" onclick="document.getElementById('leaderboard-dialog').close()">Close</button>
+  </div>
+</dialog>
 
 <script>
 const catStyles = {
@@ -2603,6 +2917,28 @@ let activeQuestions = [];
 let activeSubject = 'ALL';
 let cur = 0, score = 0, answered = false;
 let activeProfile = null;
+let points = 0;
+let streak = 0;
+let missedQuestions = [];
+let isPracticeRound = false;
+const PROFILE_BUDDIES = { Chloe: '🐰', Aliezah: '🐱' };
+let roundSize = Number(localStorage.getItem('quiz_round_size')) || 10;
+
+function setRoundSize(size) {
+  if (![0, 10, 20].includes(size)) return;
+  roundSize = size;
+  try { localStorage.setItem('quiz_round_size', String(size)); } catch (e) {}
+  syncRoundPicker();
+  playTapSound();
+}
+
+function syncRoundPicker() {
+  document.querySelectorAll('.round-option').forEach(button => {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.roundSize) === roundSize));
+  });
+}
+
+syncRoundPicker();
 
 function selectProfile(profile) {
   if (profile !== 'Chloe' && profile !== 'Aliezah') return;
@@ -2622,6 +2958,8 @@ function selectProfile(profile) {
   document.getElementById('profile-aliezah').setAttribute('aria-pressed', String(profile === 'Aliezah'));
   document.getElementById('start-profile-name').textContent = profile;
   document.getElementById('header-profile-name').textContent = profile.toUpperCase();
+  document.getElementById('progress-runner').textContent = PROFILE_BUDDIES[profile];
+  document.getElementById('quiz-buddy').textContent = PROFILE_BUDDIES[profile];
   document.getElementById('hdr-mode-chip').textContent = profile === 'Chloe' ? 'All Subjects' : '3 Subjects';
   document.getElementById('score-chip').textContent = 'Score: 0';
   renderHistory();
@@ -2918,46 +3256,46 @@ addTopicQuestions('HELE', 'Panahi: Tools and Stitches', [
 ], 'Aliezah');
 
 addTopicQuestions('AP', 'Pamahalaang Kolonyal ng Espanya', [
-  ['Who was the highest-ranking Spanish colonial official in the Philippines?', 'The Gobernador-Heneral', 'The Cabeza de Barangay', 'The Visitador', 'The Alcalde Ordinario', 'The Gobernador-Heneral led the colonial government in the Philippines.'],
-  ['What military role did the Gobernador-Heneral hold?', 'Commander-General', 'Head of one barangay', 'Royal inspector of Spain', 'Leader of a sewing group', 'The textbook lists the Gobernador-Heneral as commander-general.'],
-  ['Which office appears directly below the King of Spain in the diagram?', 'Viceroy of Mexico', 'Cabeza de Barangay', 'Gobernadorcillo', 'Visitador', 'The diagram places the Viceroy of Mexico directly below the King of Spain.'],
-  ['Which branch is paired with the Real y Supremo Consejo de Indias in the diagram?', 'Legislative', 'Executive', 'Judiciary', 'Barangay', 'The chart places the Council of the Indies under the legislative branch.'],
-  ['What was the role of the Real Audiencia in the colonial government chart?', 'It was part of the judiciary', 'It led each barangay', 'It was a sewing organization', 'It was the local town marketplace', 'The chart places the Real Audiencia under the judiciary.'],
-  ['What did a residencia examine?', 'An official’s conduct after completing a term of service', 'The size of a farmer’s field', 'The names of school subjects', 'The quality of sewing thread', 'A residencia was an investigation of an official after the official’s service ended.'],
-  ['What was a visitador expected to do?', 'Inspect government officials or offices', 'Lead every town permanently', 'Make laws for Spain', 'Measure cloth for the government', 'A visitador was sent to inspect how colonial officials carried out their duties.'],
-  ['Which official was associated with governing a province?', 'Alcalde Mayor', 'Cabeza de Barangay', 'Misyonero', 'Visitador', 'The Alcalde Mayor was a provincial official in the local colonial structure.'],
-  ['Who led a municipality or town in the local colonial structure?', 'Gobernadorcillo', 'Viceroy of Mexico', 'Visitador', 'Cabeza de Barangay', 'The Gobernadorcillo was the local official who led a town or municipality.'],
-  ['Who was responsible for a barangay?', 'Cabeza de Barangay', 'Gobernador-Heneral', 'Alcalde Mayor', 'Viceroy of Mexico', 'The Cabeza de Barangay headed a barangay.'],
-  ['What was bandala?', 'A colonial system requiring Filipinos to sell products to the government', 'A type of hand stitch', 'A meeting of town officials', 'A group of Excel worksheets', 'Bandala involved the required sale of local products to the colonial government.'],
-  ['What was polo y servicio?', 'Required labor service during the Spanish colonial period', 'A tax receipt for a sewing kit', 'A court for local disputes', 'A type of colonial map', 'Polo y servicio required Filipino men to perform labor service for the colonial government.'],
-  ['What did the cedula personal replace in the later part of Spanish rule?', 'The tribute paid by Filipinos', 'The office of Gobernadorcillo', 'The Real Audiencia', 'The Viceroy of Mexico', 'The review page notes that the cedula personal replaced the tribute paid by Filipinos.'],
-  ['What does misyonero mean?', 'A member of a religious group who teaches or spreads a faith', 'A provincial tax collector', 'A town council building', 'A person who measures fabric', 'A misyonero belongs to a religious mission and works to spread or teach its faith.'],
-  ['Which official is shown at the Lungsod/Cabildo level alongside the Gobernadorcillo?', 'Alcalde Ordinarios', 'Viceroy of Mexico', 'Visitador', 'Misyonero', 'The diagram shows Alcalde Ordinarios at the city or cabildo level.'],
-  ['Which colonial official was called the “mata ng hari” in the colonies?', 'Visitador', 'Cabeza de Barangay', 'Alcalde Ordinario', 'Gobernadorcillo', 'The textbook identifies the Visitador as the eyes of the King in the colonies.'],
-  ['What was falla?', 'A payment made to avoid polo y servicio', 'A sewing stitch used to mend clothes', 'The name of the Spanish legislature', 'A title for a barangay leader', 'The review exercise identifies falla as payment made to avoid polo y servicio.'],
-  ['Who were the peninsulares?', 'Spaniards born in Spain', 'Filipinos who led a barangay', 'People who inspected colonial officials', 'Members of the Real Audiencia', 'The textbook describes peninsulares as Spaniards born in Spain.'],
-  ['Which branch of the colonial government included the Gobernador-Heneral?', 'Executive', 'Legislative', 'Judiciary', 'Barangay', 'The diagram places the Gobernador-Heneral under the executive branch.'],
-  ['Who was identified as the first Gobernador-Heneral of the Philippines?', 'Miguel Lopez de Legazpi', 'Guido de Lavezaris', 'A Cabeza de Barangay', 'The Viceroy of Mexico', 'The table names Miguel Lopez de Legazpi as the first Gobernador-Heneral.'],
-  ['According to the page, who could be appointed to the position of Gobernador-Heneral?', 'A Spaniard born in Spain', 'Any child in a barangay', 'Only a Visitador', 'Anyone who owned a sewing machine', 'The textbook says the position was reserved for Spaniards born in Spain.'],
-  ['What system gave an encomendero responsibility for a community and the collection of tribute?', 'Encomienda', 'Bandala', 'Residencia', 'Polo y servicio', 'An encomienda was a colonial grant associated with collecting tribute from a community.'],
-  ['What was one religious role of the Gobernador-Heneral?', 'Vice-royal patron', 'Cabeza de Barangay', 'Alcalde Ordinario', 'Visitador', 'The table lists a religious responsibility for the Gobernador-Heneral as vice-royal patron.'],
-  ['What was a key government responsibility of the Gobernador-Heneral?', 'Carry out laws or orders for the colony', 'Lead only one barangay', 'Inspect sewing equipment', 'Choose the Excel ribbon tabs', 'The Gobernador-Heneral administered the colonial government and carried out royal orders.'],
-  ['Why did Spain establish a centralized government in the Philippines?', 'To make the colony easier to govern', 'To give every barangay complete independence', 'To stop all communication with Spain', 'To replace every local community', 'The textbook says centralization helped Spain govern the Filipino population more easily.'],
-  ['Which other title appears with the Alcalde Mayor at the provincial level in the diagram?', 'Corregidor', 'Gobernadorcillo', 'Visitador', 'Misyonero', 'The diagram shows both Alcalde Mayor and Corregidor at the provincial level.'],
-  ['What did the Visitador do in the colonial administration?', 'Inspect officials and report on their work', 'Lead every barangay', 'Collect sewing supplies', 'Create Excel worksheets', 'A Visitador inspected colonial officials and their work.'],
-  ['When did a residencia examine an official?', 'After the official completed a term of service', 'Before the official was born', 'Only while the official was in Spain', 'Whenever a new barangay was formed', 'A residencia reviewed an official after the term of service ended.'],
-  ['Which institution was part of the judiciary?', 'Real Audiencia', 'Real y Supremo Consejo de Indias', 'Gobernadorcillo', 'Cabeza de Barangay', 'The Real Audiencia was part of the judicial branch in the diagram.'],
-  ['Who was called the “mata ng hari” in the colonies?', 'Visitador', 'Cabeza de Barangay', 'Alcalde Ordinario', 'Gobernadorcillo', 'The textbook identifies the Visitador as the eyes of the King in the colonies.'],
-  ['What did falla allow a person to do?', 'Pay to avoid polo y servicio', 'Become a Viceroy of Mexico', 'Join the Real Audiencia', 'Lead the legislative branch', 'The review exercise identifies falla as payment made to avoid polo y servicio.'],
-  ['Who were the peninsulares?', 'Spaniards born in Spain', 'Filipinos who led a barangay', 'People who inspected colonial officials', 'Members of the Real Audiencia', 'The textbook describes peninsulares as Spaniards born in Spain.'],
-  ['Who was identified as the first Gobernador-Heneral of the Philippines?', 'Miguel Lopez de Legazpi', 'Guido de Lavezares', 'A Cabeza de Barangay', 'The Viceroy of Mexico', 'The table names Miguel Lopez de Legazpi as the first Gobernador-Heneral.'],
-  ['According to the page, who could be appointed Gobernador-Heneral?', 'A Spaniard born in Spain', 'Any child in a barangay', 'Only a Visitador', 'Anyone who owned a sewing machine', 'The textbook says the position was reserved for Spaniards born in Spain.'],
-  ['Which official led a town or municipality?', 'Gobernadorcillo', 'Visitador', 'Viceroy of Mexico', 'Misyonero', 'The Gobernadorcillo headed the town or municipality in the local government structure.'],
-  ['Which was one responsibility of the Gobernador-Heneral?', 'Leading the colonial government of the Philippines', 'Managing only one household', 'Serving as the head of every sewing group', 'Inspecting only one classroom', 'The Gobernador-Heneral was the chief colonial official and led the government in the Philippines.'],
-  ['What was polo y servicio?', 'Required labor service during the Spanish colonial period', 'A payment to avoid all taxes', 'A local court', 'A group of town officials', 'Polo y servicio required labor service; falla was a payment to avoid that service.'],
-  ['Why did Spain centralize its government in the Philippines?', 'So the colony would be easier to govern', 'So each province could create a separate king', 'To remove every government office', 'To stop collecting any tribute', 'The textbook explains that centralization made the colony easier for Spain to govern.'],
-  ['Who was an encomendero?', 'A person entrusted with an encomienda and its responsibilities', 'The head of the Real Audiencia', 'The leader of a barangay', 'The Viceroy of Mexico', 'An encomendero was the person given responsibility for an encomienda.'],
-  ['What religious authority did the Gobernador-Heneral have as vice-royal patron?', 'The power to appoint priests to parishes', 'The power to lead every barangay directly', 'The power to inspect every sewing kit', 'The power to rename Excel worksheets', 'The table lists authority to appoint priests in parishes as part of the role.']
+  ['Sino ang pinakamataas na opisyal ng pamahalaang kolonyal ng Espanya sa Pilipinas?', 'Ang Gobernador-Heneral', 'Ang Cabeza de Barangay', 'Ang Visitador', 'Ang Alcalde Ordinario', 'Pinamunuan ng Gobernador-Heneral ang pamahalaang kolonyal sa Pilipinas.'],
+  ['Anong tungkuling pangmilitar ang ginampanan ng Gobernador-Heneral?', 'Kapitan-Heneral o pinuno ng hukbong sandatahan', 'Pinuno ng iisang barangay', 'Tagasiyasat ng hari sa Espanya', 'Pinuno ng pangkat sa pananahi', 'Kabilang sa mga tungkulin ng Gobernador-Heneral ang pagiging Kapitan-Heneral.'],
+  ['Sa diyagram, anong posisyon ang kasunod sa ilalim ng Hari ng Espanya?', 'Viceroy ng Mexico', 'Cabeza de Barangay', 'Gobernadorcillo', 'Visitador', 'Ipinakikita sa diyagram na nasa ilalim ng Hari ng Espanya ang Viceroy ng Mexico.'],
+  ['Saang sangay kabilang ang Real y Supremo Consejo de Indias ayon sa diyagram?', 'Lehislatibo', 'Ehekutibo', 'Hudikatura', 'Barangay', 'Ipinakikita sa diyagram na kabilang sa sangay lehislatibo ang Consejo de Indias.'],
+  ['Ano ang tungkulin ng Real Audiencia sa pamahalaang kolonyal?', 'Bahagi ito ng hudikatura', 'Pinamunuan nito ang bawat barangay', 'Samahan ito ng mga mananahi', 'Pamilihan ito sa bayan', 'Ipinakikita sa diyagram na kabilang sa hudikatura ang Real Audiencia.'],
+  ['Ano ang sinusuri sa residencia?', 'Pag-uugali at mga ginawa ng opisyal matapos ang kaniyang panunungkulan', 'Laki ng bukid ng isang magsasaka', 'Mga pangalan ng asignatura', 'Kulay ng sinulid', 'Sinusuri sa residencia ang naging panunungkulan ng isang opisyal matapos matapos ang kaniyang termino.'],
+  ['Ano ang ginagawa ng isang Visitador?', 'Sinisiyasat ang mga opisyal o tanggapan ng pamahalaan', 'Namumuno habang-buhay sa lahat ng bayan', 'Gumagawa ng batas para sa Espanya', 'Nagsusukat ng tela para sa pamahalaan', 'Ipinadadala ang Visitador upang siyasatin kung ginagampanan nang maayos ng mga opisyal ang kanilang tungkulin.'],
+  ['Sino ang namamahala sa isang lalawigan ayon sa lokal na estruktura?', 'Alcalde Mayor', 'Cabeza de Barangay', 'Misyonero', 'Visitador', 'Ang Alcalde Mayor ang namamahala sa lalawigan.'],
+  ['Sino ang namumuno sa isang bayan o munisipalidad?', 'Gobernadorcillo', 'Viceroy ng Mexico', 'Visitador', 'Cabeza de Barangay', 'Ang Gobernadorcillo ang namumuno sa bayan o munisipalidad.'],
+  ['Sino ang namumuno sa isang barangay?', 'Cabeza de Barangay', 'Gobernador-Heneral', 'Alcalde Mayor', 'Viceroy ng Mexico', 'Ang Cabeza de Barangay ang pinuno ng isang barangay.'],
+  ['Ano ang bandala?', 'Sapilitang pagbili ng pamahalaan sa mga produkto ng mga Pilipino', 'Uri ng tahi sa kamay', 'Pulong ng mga pinuno ng bayan', 'Pangkat ng mga worksheet sa Excel', 'Sa bandala, kailangang ipagbili ng mga Pilipino sa pamahalaan ang kanilang mga produkto.'],
+  ['Ano ang polo y servicio?', 'Sapilitang paggawa ng mga Pilipino noong panahon ng mga Espanyol', 'Resibo para sa kahon ng panahi', 'Hukuman para sa alitan sa bayan', 'Mapa ng kolonya', 'Inaatasan sa polo y servicio ang mga Pilipinong lalaki na magtrabaho para sa pamahalaang kolonyal.'],
+  ['Ano ang pinalitan ng cedula personal sa huling bahagi ng pananakop ng Espanya?', 'Tributo o buwis na binabayaran ng mga Pilipino', 'Tungkulin ng Gobernadorcillo', 'Real Audiencia', 'Viceroy ng Mexico', 'Ayon sa pahina, pinalitan ng cedula personal ang tributo.'],
+  ['Ano ang misyonero?', 'Kasapi ng pangkat panrelihiyon na nangangaral o naglilingkod sa mga tao', 'Tagasingil ng buwis sa lalawigan', 'Gusali ng konseho ng bayan', 'Taong nagsusukat ng tela', 'Ang misyonero ay nangangaral o naglilingkod sa mga tao bilang bahagi ng isang misyong panrelihiyon.'],
+  ['Aling opisyal ang makikita sa antas ng lungsod o cabildo kasama ng Gobernadorcillo?', 'Alcalde Ordinario', 'Viceroy ng Mexico', 'Visitador', 'Misyonero', 'Ipinakikita sa diyagram ang Alcalde Ordinario sa antas ng lungsod o cabildo.'],
+  ['Sinong opisyal ang tinawag na “mata ng hari” sa mga kolonya?', 'Visitador', 'Cabeza de Barangay', 'Alcalde Ordinario', 'Gobernadorcillo', 'Tinawag na “mata ng hari” ang Visitador dahil sinusuri niya ang mga gawain ng mga opisyal.'],
+  ['Ano ang falla?', 'Bayad upang makaiwas sa polo y servicio', 'Tahi para magkumpuni ng damit', 'Pangalan ng lehislatura ng Espanya', 'Tawag sa pinuno ng barangay', 'Ang falla ay bayad na kapalit ng sapilitang paggawa o polo y servicio.'],
+  ['Sino ang mga peninsulares?', 'Mga Espanyol na ipinanganak sa Espanya', 'Mga Pilipinong pinuno ng barangay', 'Mga nagsisiyasat sa mga opisyal', 'Mga kasapi ng Real Audiencia', 'Ang peninsulares ay mga Espanyol na ipinanganak sa Espanya.'],
+  ['Saang sangay kabilang ang Gobernador-Heneral?', 'Ehekutibo', 'Lehislatibo', 'Hudikatura', 'Barangay', 'Ipinakikita sa diyagram na kabilang sa sangay ehekutibo ang Gobernador-Heneral.'],
+  ['Sino ang kinilalang unang Gobernador-Heneral ng Pilipinas?', 'Miguel Lopez de Legazpi', 'Guido de Lavezares', 'Cabeza de Barangay', 'Viceroy ng Mexico', 'Ayon sa talahanayan, si Miguel Lopez de Legazpi ang unang Gobernador-Heneral ng Pilipinas.'],
+  ['Ayon sa pahina, sino lamang ang maaaring italaga bilang Gobernador-Heneral?', 'Espanyol na ipinanganak sa Espanya', 'Sinumang bata sa barangay', 'Visitador lamang', 'Sinumang may makinang panahi', 'Ayon sa aklat, tanging Kastilang ipinanganak sa Espanya ang maaaring italaga sa posisyong ito.'],
+  ['Anong sistema ang nagbigay sa encomendero ng pananagutan sa isang pamayanan at pangongolekta ng tributo?', 'Encomienda', 'Bandala', 'Residencia', 'Polo y servicio', 'Ang encomienda ay sistemang nagtalaga ng pamayanan at pangongolekta ng tributo sa isang encomendero.'],
+  ['Ano ang isang tungkuling panrelihiyon ng Gobernador-Heneral bilang vice-royal patron?', 'Magtalaga ng mga pari sa mga parokya', 'Mamuno nang tuwiran sa bawat barangay', 'Siyasatin ang mga kahon ng panahi', 'Magpalit ng mga worksheet sa Excel', 'Kabilang sa kapangyarihan niya ang pagtatalaga ng mga pari sa mga parokya.'],
+  ['Ano ang mahalagang tungkuling pampamahalaan ng Gobernador-Heneral?', 'Ipatupad ang mga batas at kautusan sa kolonya', 'Mamuno lamang sa iisang barangay', 'Siyasatin ang mga gamit sa pananahi', 'Pumili ng mga tab sa Excel', 'Pinangangasiwaan ng Gobernador-Heneral ang pamahalaan at ipinapatupad ang mga kautusan ng hari.'],
+  ['Bakit nagtatag ang Espanya ng sentralisadong pamahalaan sa Pilipinas?', 'Upang mas madaling mapamahalaan ang kolonya', 'Upang gawing malaya ang bawat barangay', 'Upang itigil ang lahat ng ugnayan sa Espanya', 'Upang palitan ang lahat ng pamayanan', 'Nakatulong ang sentralisadong pamahalaan upang mas madaling mapamahalaan ng Espanya ang Pilipinas.'],
+  ['Anong isa pang posisyon ang makikita kasama ng Alcalde Mayor sa antas ng lalawigan?', 'Corregidor', 'Gobernadorcillo', 'Visitador', 'Misyonero', 'Magkasamang ipinakikita sa diyagram ang Alcalde Mayor at Corregidor sa antas ng lalawigan.'],
+  ['Ano ang ginagawa ng Visitador sa pamahalaang kolonyal?', 'Sinisiyasat ang mga opisyal at iniuulat ang kanilang mga gawain', 'Namumuno sa lahat ng barangay', 'Nangongolekta ng mga gamit sa pananahi', 'Gumagawa ng worksheet sa Excel', 'Sinisiyasat ng Visitador ang mga opisyal at ang kanilang paglilingkod.'],
+  ['Kailan isinasagawa ang residencia sa isang opisyal?', 'Pagkatapos ng kaniyang panunungkulan', 'Bago siya ipanganak', 'Kapag nasa Espanya lamang siya', 'Tuwing may bagong barangay', 'Sinusuri sa residencia ang opisyal matapos ang kaniyang termino.'],
+  ['Aling institusyon ang kabilang sa sangay hudikatura?', 'Real Audiencia', 'Real y Supremo Consejo de Indias', 'Gobernadorcillo', 'Cabeza de Barangay', 'Ang Real Audiencia ang institusyong panghukuman sa diyagram.'],
+  ['Ano ang maaaring gawin ng isang tao sa pamamagitan ng falla?', 'Magbayad upang makaiwas sa polo y servicio', 'Maging Viceroy ng Mexico', 'Sumali sa Real Audiencia', 'Mamuno sa sangay lehislatibo', 'Ang falla ay bayad na kapalit ng sapilitang paggawa.'],
+  ['Sino ang mga peninsulares ayon sa aklat?', 'Mga Espanyol na isinilang sa Espanya', 'Mga Pilipinong namuno sa barangay', 'Mga nagsiyasat sa mga opisyal', 'Mga kasapi ng Real Audiencia', 'Ginagamit ang tawag na peninsulares para sa mga Espanyol na ipinanganak sa Espanya.'],
+  ['Sino ang unang Gobernador-Heneral ng Pilipinas ayon sa talahanayan?', 'Miguel Lopez de Legazpi', 'Guido de Lavezares', 'Cabeza de Barangay', 'Viceroy ng Mexico', 'Si Miguel Lopez de Legazpi ang kinilalang unang Gobernador-Heneral.'],
+  ['Sino ang maaaring italaga bilang Gobernador-Heneral ayon sa pahina?', 'Kastilang ipinanganak sa Espanya', 'Sinumang bata sa barangay', 'Visitador lamang', 'Sinumang nagmamay-ari ng makinang panahi', 'Inilaan ng pamahalaang kolonyal ang posisyon sa mga Kastilang ipinanganak sa Espanya.'],
+  ['Sino ang namumuno sa isang bayan o munisipalidad?', 'Gobernadorcillo', 'Visitador', 'Viceroy ng Mexico', 'Misyonero', 'Pinamumunuan ng Gobernadorcillo ang bayan o munisipalidad.'],
+  ['Alin ang isa sa mga pananagutan ng Gobernador-Heneral?', 'Pamahalaan ang kolonya at pamunuan ang mga opisyal nito', 'Asikasuhin lamang ang isang tahanan', 'Mamuno sa lahat ng pangkat sa pananahi', 'Magsiyasat lamang sa isang silid-aralan', 'Pinakamataas na opisyal ang Gobernador-Heneral sa pamahalaang kolonyal ng Pilipinas.'],
+  ['Ano ang polo y servicio?', 'Sapilitang paggawa noong panahon ng pananakop ng Espanya', 'Bayad upang makaiwas sa lahat ng buwis', 'Hukuman sa isang bayan', 'Pangkat ng mga opisyal ng bayan', 'Sapilitang paggawa ang polo y servicio; ang falla naman ay bayad upang makaiwas dito.'],
+  ['Bakit ginawang sentralisado ng Espanya ang pamahalaan sa Pilipinas?', 'Upang mas madali nitong mapamahalaan ang kolonya', 'Upang magkaroon ng hiwalay na hari ang bawat lalawigan', 'Upang alisin ang lahat ng tanggapan ng pamahalaan', 'Upang itigil ang pangongolekta ng tributo', 'Ipinaliwanag sa aklat na nakatulong ang sentralisasyon upang madaling mapamahalaan ang kolonya.'],
+  ['Sino ang encomendero?', 'Taong pinagkatiwalaan sa pamamahala ng encomienda', 'Pinuno ng Real Audiencia', 'Pinuno ng barangay', 'Viceroy ng Mexico', 'Ang encomendero ang taong pinagkatiwalaan sa isang encomienda at mga kaugnay na tungkulin nito.'],
+  ['Anong kapangyarihang panrelihiyon ang taglay ng Gobernador-Heneral bilang vice-royal patron?', 'Magtalaga ng mga pari sa mga parokya', 'Mamuno sa bawat barangay', 'Siyasatin ang lahat ng kahon ng panahi', 'Magpalit ng pangalan ng mga worksheet sa Excel', 'Kabilang sa kapangyarihang panrelihiyon niya ang pagtatalaga ng mga pari sa mga parokya.'],
+  ['Ano ang nasa pinakamababang antas ng estruktura ng pamahalaang lokal sa diyagram?', 'Barangay na pinamumunuan ng Cabeza de Barangay', 'Pamahalaan ng Hari ng Espanya', 'Real y Supremo Consejo de Indias', 'Viceroy ng Mexico', 'Nasa pinakamababang antas ng diyagram ang barangay, na pinamumunuan ng Cabeza de Barangay.']
 ], 'Aliezah');
 
 addTopicQuestions('ICT', 'Microsoft Excel 2007 Basics', [
@@ -3007,17 +3345,9 @@ const activeQuestionPool = questions.filter(question =>
   question.subj !== 'MAPEH' || mapehPointerCategories.has(question.cat)
 );
 
-// The correct option is written first in the question bank. Rotating the
-// options keeps the answer position varied while preserving the answer key.
+// Copy questions for a round; answer choices are shuffled whenever a question loads.
 function prepareQuizQuestions(pool) {
-  return pool.map((q, i) => {
-    const shift = i % 4;
-    return {
-      ...q,
-      opts: q.opts.slice(shift).concat(q.opts.slice(0, shift)),
-      ans: (q.ans - shift + q.opts.length) % q.opts.length
-    };
-  });
+  return pool.map(q => ({ ...q, opts: q.opts.slice() }));
 }
 
 function shuffleQuestions(pool) {
@@ -3027,6 +3357,19 @@ function shuffleQuestions(pool) {
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
+}
+
+function shuffleAnswerChoices(question) {
+  const choices = question.opts.map((text, index) => ({
+    text,
+    correct: index === question.ans
+  }));
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  question.opts = choices.map(choice => choice.text);
+  question.ans = choices.findIndex(choice => choice.correct);
 }
 
 function selectSubject(subj) {
@@ -3042,23 +3385,35 @@ function selectSubject(subj) {
     if (pool.length === 0) return;
     document.getElementById('hdr-mode-chip').textContent = subj === 'AP' ? 'Araling Panlipunan' : subj;
   }
+  if (roundSize > 0) pool = shuffleQuestions(pool).slice(0, roundSize);
   activeQuestions = prepareQuizQuestions(pool);
   startQuiz();
 }
 
 
-function startQuiz() {
+function startQuiz(practiceRound = false) {
   cur = 0; score = 0;
+  points = 0;
+  streak = 0;
+  missedQuestions = [];
+  isPracticeRound = practiceRound;
   document.getElementById('start-screen').classList.remove('active');
   document.getElementById('results-screen').classList.remove('active');
   document.getElementById('quiz-screen').classList.add('active');
   document.getElementById('main-menu-btn').hidden = false;
+  updateGameHud();
   loadQ();
+}
+
+function updateGameHud() {
+  document.getElementById('points-chip').textContent = `⭐ ${points}`;
+  document.getElementById('streak-chip').textContent = streak > 1 ? `🔥 ${streak} in a row!` : streak === 1 ? '✨ Nice start!' : '✨ Ready!';
 }
 
 function loadQ() {
   answered = false;
   const q = activeQuestions[cur];
+  shuffleAnswerChoices(q);
   const letters = ['A','B','C','D'];
   const color   = badgeColors[cur % badgeColors.length];
 
@@ -3070,7 +3425,9 @@ function loadQ() {
   catEl.className    = 'cat-badge ' + (catStyles[q.cat] || 'tag-noregroup');
 
   document.getElementById('q-text').textContent = q.q;
-  document.getElementById('progress-fill').style.width = (cur / activeQuestions.length * 100) + '%';
+  const progress = cur / activeQuestions.length * 100;
+  document.getElementById('progress-fill').style.width = progress + '%';
+  document.getElementById('progress-runner').style.left = progress + '%';
 
   const opts = document.getElementById('options');
   opts.innerHTML = '';
@@ -3109,6 +3466,7 @@ function getAudioCtx() {
 
 function toggleSound() {
   soundMuted = !soundMuted;
+  try { localStorage.setItem('quiz_quest_muted', String(soundMuted)); } catch (e) {}
   const btn = document.getElementById('sound-btn');
   if (soundMuted) {
     btn.textContent = '🔇 Muted';
@@ -3190,6 +3548,44 @@ function playFanfareSound() {
   });
 }
 
+function playTapSound() {
+  if (soundMuted) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  const tone = ctx.createOscillator();
+  const volume = ctx.createGain();
+  tone.type = 'sine';
+  tone.frequency.setValueAtTime(620, now);
+  tone.frequency.exponentialRampToValueAtTime(920, now + 0.08);
+  volume.gain.setValueAtTime(0.08, now);
+  volume.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+  tone.connect(volume);
+  volume.connect(ctx.destination);
+  tone.start(now);
+  tone.stop(now + 0.1);
+}
+
+function playStreakSound() {
+  if (soundMuted) return;
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const now = ctx.currentTime;
+  [784, 988, 1175].forEach((frequency, index) => {
+    const tone = ctx.createOscillator();
+    const volume = ctx.createGain();
+    const start = now + index * 0.07;
+    tone.type = 'sine';
+    tone.frequency.setValueAtTime(frequency, start);
+    volume.gain.setValueAtTime(0.09, start);
+    volume.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+    tone.connect(volume);
+    volume.connect(ctx.destination);
+    tone.start(start);
+    tone.stop(start + 0.16);
+  });
+}
+
 function pick(idx, btn) {
   if (answered) return;
   answered = true;
@@ -3202,11 +3598,16 @@ function pick(idx, btn) {
 
   if (idx === q.ans) {
     score++;
+    streak++;
+    points += 100 + 20 * Math.min(streak - 1, 5);
     btn.classList.add('correct');
     fb.className = 'feedback fb-correct show';
     fb.innerHTML = `<strong>✅ Correct!</strong>${q.exp}`;
-    playCorrectSound();
+    if (streak > 1) playStreakSound();
+    else playCorrectSound();
   } else {
+    missedQuestions.push(q);
+    streak = 0;
     btn.classList.add('wrong');
     allBtns[q.ans].classList.add('correct');
     fb.className = 'feedback fb-wrong show';
@@ -3215,6 +3616,7 @@ function pick(idx, btn) {
   }
 
   document.getElementById('score-chip').textContent = `Score: ${score}`;
+  updateGameHud();
   document.getElementById('next-btn').classList.add('show');
 }
 
@@ -3233,6 +3635,98 @@ const HISTORY_KEYS = {
   Chloe: 'chloe_grade4_quiz_history_records',
   Aliezah: 'aliezah_grade4_quiz_history_records'
 };
+
+const LEADERBOARD_KEY = 'quiz_quest_local_leaderboard_v1';
+
+function getLeaderboard() {
+  try {
+    const raw = localStorage.getItem(LEADERBOARD_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function recordLeaderboardAttempt(correct, total, mode) {
+  const scores = getLeaderboard();
+  const pct = Math.round(correct / total * 100);
+  const entry = {
+    profile: activeProfile,
+    buddy: PROFILE_BUDDIES[activeProfile],
+    subject: mode,
+    correct,
+    total,
+    pct,
+    points,
+    date: Date.now()
+  };
+  const existingIndex = scores.findIndex(item =>
+    item.profile === entry.profile && item.subject === entry.subject && item.total === entry.total
+  );
+  if (existingIndex < 0) {
+    scores.push(entry);
+  } else {
+    const previous = scores[existingIndex];
+    if (entry.pct > previous.pct || (entry.pct === previous.pct && entry.points > previous.points)) {
+      scores[existingIndex] = entry;
+    }
+  }
+  try { localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(scores)); } catch (e) {}
+}
+
+function renderLeaderboard() {
+  const list = document.getElementById('leaderboard-list');
+  const scores = getLeaderboard().sort((a, b) => b.pct - a.pct || b.points - a.points || b.correct - a.correct);
+  list.replaceChildren();
+
+  if (scores.length === 0) {
+    const empty = document.createElement('li');
+    empty.className = 'history-empty';
+    empty.textContent = 'No scores yet. Finish a quiz to earn the first stars!';
+    list.appendChild(empty);
+    return;
+  }
+
+  scores.slice(0, 10).forEach((entry, index) => {
+    const row = document.createElement('li');
+    row.className = 'leaderboard-row';
+    const rank = document.createElement('span');
+    rank.className = 'leaderboard-rank';
+    rank.textContent = ['🥇', '🥈', '🥉'][index] || String(index + 1);
+    const details = document.createElement('span');
+    const name = document.createElement('span');
+    name.className = 'leaderboard-name';
+    name.textContent = `${entry.buddy} ${entry.profile}`;
+    const subline = document.createElement('span');
+    subline.className = 'leaderboard-detail';
+    subline.textContent = `${entry.subject === 'ALL' ? 'All Subjects' : entry.subject} · ${entry.correct}/${entry.total} · ${entry.pct}%`;
+    details.append(name, document.createElement('br'), subline);
+    const total = document.createElement('strong');
+    total.className = 'leaderboard-points';
+    total.textContent = `⭐ ${entry.points}`;
+    row.append(rank, details, total);
+    list.appendChild(row);
+  });
+}
+
+function openLeaderboard() {
+  renderLeaderboard();
+  const dialog = document.getElementById('leaderboard-dialog');
+  if (!dialog.open) dialog.showModal();
+}
+
+function resetLeaderboard() {
+  if (!confirm('Reset all scoreboard bests saved on this device?')) return;
+  try { localStorage.removeItem(LEADERBOARD_KEY); } catch (e) {}
+  renderLeaderboard();
+}
+
+function practiceMissedQuestions() {
+  if (missedQuestions.length === 0) return;
+  activeQuestions = shuffleQuestions(missedQuestions);
+  playTapSound();
+  startQuiz(true);
+}
 
 function getHistoryKey() {
   return HISTORY_KEYS[activeProfile] || HISTORY_KEYS.Chloe;
@@ -3336,6 +3830,12 @@ function showResults() {
   document.getElementById('r-c').textContent = score;
   document.getElementById('r-w').textContent = total - score;
   document.getElementById('r-p').textContent = pct + '%';
+  const stars = pct >= 90 ? 3 : pct >= 75 ? 2 : pct >= 60 ? 1 : 0;
+  document.getElementById('result-stars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  document.getElementById('result-points').textContent = `⭐ ${points} points${isPracticeRound ? ' · practice round' : ''}`;
+  const practiceButton = document.getElementById('practice-mistakes-btn');
+  practiceButton.hidden = missedQuestions.length === 0;
+  practiceButton.textContent = `Practice my mistakes (${missedQuestions.length})`;
 
   let trophy, title, tagline;
   if (pct >= 90)      { trophy='🏆'; title='Grade 4 Star!';     tagline='Outstanding! You mastered all the 2nd Summative pointers! 🔥'; }
@@ -3347,7 +3847,13 @@ function showResults() {
   document.getElementById('result-title').textContent  = title;
   document.getElementById('result-tagline').textContent = tagline;
 
-  saveAttempt(score, total, activeSubject);
+  if (isPracticeRound) {
+    document.getElementById('result-title').textContent = 'Mistake practice complete!';
+    document.getElementById('result-tagline').textContent = 'Every retry helps the answer stick.';
+  } else {
+    saveAttempt(score, total, activeSubject);
+    recordLeaderboardAttempt(score, total, activeSubject);
+  }
 
   if (pct >= 75) {
     launchConfetti();
