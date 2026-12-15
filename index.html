@@ -388,7 +388,8 @@
   .sc-english  { --subject-accent: #2563eb; background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%); }
   .sc-values   { --subject-accent: #ca8a04; background: linear-gradient(145deg, #ffffff 0%, #fefce8 100%); }
   .sc-hele     { --subject-accent: #9333ea; background: linear-gradient(145deg, #ffffff 0%, #faf5ff 100%); }
-  .sc-all      { --subject-accent: #ff9a3c; grid-column: 2; background: linear-gradient(145deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
+  .sc-makabayan { --subject-accent: #0f766e; background: linear-gradient(145deg, #ffffff 0%, #f0fdfa 100%); }
+  .sc-all      { --subject-accent: #ff9a3c; background: linear-gradient(145deg, #2d2d2d 0%, #4b4b4b 100%); border-color: #2d2d2d; }
   .sc-all .sc-name { color: var(--white); }
   .sc-all .sc-desc { color: #e5e5e5; }
 
@@ -399,6 +400,7 @@
   .sc-english .sc-count  { background: #2563eb; }
   .sc-values .sc-count   { background: #ca8a04; }
   .sc-hele .sc-count     { background: #9333ea; }
+  .sc-makabayan .sc-count { background: #0f766e; }
   .sc-all .sc-count      { background: #ff9a3c; }
 
   .mode-select-title {
@@ -879,6 +881,7 @@
   .tag-posture    { background: #ccfbf1; color: #0f766e; }
   .tag-hospitable { background: #ffe4e6; color: #9f1239; }
   .tag-house      { background: #ecfccb; color: #4d7c0f; }
+  .tag-makabayan  { background: #fde68a; color: #92400e; }
 
   .btn {
     display: block;
@@ -1233,7 +1236,7 @@
     <div class="header-controls">
       <button class="sound-chip" id="profile-menu-btn" type="button" onclick="openProfileMenu()">Choose Profile</button>
       <button class="sound-chip" id="main-menu-btn" type="button" onclick="returnToStart()" hidden>← Main Menu</button>
-      <button class="sound-chip" id="sound-btn" onclick="toggleSound()">🔊 Sound ON</button>
+      <button class="sound-chip muted" id="sound-btn" onclick="toggleSound()">🔇 Muted</button>
       <div class="score-chip" id="score-chip">Score: 0</div>
     </div>
   </div>
@@ -1247,7 +1250,7 @@
   <p>Select a profile to continue.</p>
   <div class="profile-grid">
     <button class="profile-button" id="profile-chloe" type="button" aria-pressed="false" autofocus onclick="selectProfile('Chloe')">
-      🐰 Chloe<span>7 subjects available</span>
+      🐰 Chloe<span>8 subjects available</span>
     </button>
     <button class="profile-button" id="profile-aliezah" type="button" aria-pressed="false" onclick="selectProfile('Aliezah')">
       🐱 Aliezah<span>3 subjects available</span>
@@ -1325,6 +1328,12 @@
           <span class="sc-desc">Multiplication • Division • Estimation</span>
           <span class="sc-count">40 Questions</span>
         </button>
+        <button class="subject-card sc-makabayan" type="button" onclick="selectSubject('Makabayan')">
+          <span class="sc-icon">🌏</span>
+          <span class="sc-name">Makabayan 4</span>
+          <span class="sc-desc">Pointers to Review • Yunit II–III</span>
+          <span class="sc-count">40 Questions</span>
+        </button>
         <button class="subject-card sc-all" type="button" onclick="selectSubject('ALL')">
           <span class="sc-icon">🏆</span>
           <span class="sc-name">All Subjects</span>
@@ -1340,7 +1349,7 @@
           <button class="subject-card sc-hele" type="button" onclick="selectSubject('HELE')">
             <span class="sc-icon">🧵</span>
             <span class="sc-name">HELE 4</span>
-            <span class="sc-desc">Panahi • Tools • Hand stitches</span>
+            <span class="sc-desc">Panahi • Kagamitan • Mga Tahi sa Kamay</span>
             <span class="sc-count">40 Questions</span>
           </button>
           <button class="subject-card sc-values" type="button" onclick="selectSubject('AP')">
@@ -1476,6 +1485,11 @@ const catStyles = {
   'Lesson 3: Good Posture':             'tag-posture',
   'Lesson 4: Caring & Hospitable Family': 'tag-hospitable',
   'Lesson 5: Clean & Inviting House':   'tag-house',
+  'Yunit II • Aralin 1: Pinagkukunang Yaman': 'tag-makabayan',
+  'Yunit II • Aralin 2: Gawaing Pangkabuhayan': 'tag-makabayan',
+  'Yunit II • Aralin 3: Likas-kayang Pag-unlad': 'tag-makabayan',
+  'Yunit II • Aralin 4: Pambansang Kita': 'tag-makabayan',
+  'Yunit III • Aralin 1: Elemento ng Pagkabansa': 'tag-makabayan',
 };
 
 const badgeColors = ['#dcfce7','#dbeafe','#fce7f3','#fff3cd','#ede9fe','#fff7ed','#ffe4e6','#ccfbf1'];
@@ -3212,47 +3226,103 @@ addTopicQuestions('Math', 'Numerical Expressions', [
   ["Evaluate 100 − 24 ÷ 4 × 3.", "82", "94", "76", "19", "Divide and multiply from left to right: 24 ÷ 4 = 6, 6 × 3 = 18; then 100 − 18 = 82."]
 ]);
 
-addTopicQuestions('HELE', 'Panahi: Tools and Stitches', [
-  ['What is the purpose of a sewing kit?', 'To keep sewing tools together and ready to use', 'To sharpen scissors', 'To wash fabric', 'To hold finished clothes', 'A sewing kit stores the tools needed for sewing so they can be found when needed.'],
-  ['What is a karayom?', 'A needle used to sew fabric', 'A container for pins', 'A tool for measuring cloth', 'A small pair of scissors', 'A karayom is a sewing needle used with thread to stitch fabric.'],
-  ['Why should a needle be kept in a safe place when not in use?', 'To prevent accidental pokes and keep it from getting lost', 'To make it dull', 'To stretch the thread', 'To make the fabric wet', 'Needles are sharp and should be stored safely after sewing.'],
-  ['What is an aspile used for while sewing?', 'Holding fabric temporarily in place', 'Cutting thread', 'Measuring a hem', 'Protecting a finger from a needle', 'Pins hold pieces of fabric together temporarily before or during sewing.'],
-  ['Where should pins be stored after use?', 'In a pincushion', 'On the floor', 'In a pocket without a case', 'Inside the sewing machine', 'A pincushion keeps pins together and helps prevent them from being lost or scattered.'],
-  ['What does a didal protect?', 'The finger pushing a needle through cloth', 'The cloth from being measured', 'The thread from tangling', 'The scissors from rust', 'A thimble, or didal, protects the finger while pushing a needle through fabric.'],
-  ['Which tool is used to measure cloth?', 'A measuring tape or ruler', 'A pincushion', 'A thimble', 'A spool of thread', 'A measuring tape or ruler is used to measure fabric and the parts being sewn.'],
-  ['Which tool is used to cut fabric?', 'Sewing scissors', 'A pincushion', 'A measuring tape', 'A thimble', 'Scissors made for sewing are used to cut fabric and thread.'],
-  ['What is a running stitch?', 'A simple hand stitch made with repeated in-and-out needle movements', 'A stitch used only to attach buttons', 'A way to measure a seam', 'A method of cutting fabric', 'The running stitch is a basic hand stitch made by passing the needle in and out along a line.'],
-  ['Why is basting stitch used?', 'To hold fabric pieces together temporarily before permanent sewing', 'To decorate a finished button', 'To measure a sleeve', 'To cut a straight edge', 'Basting temporarily joins fabric so it stays in place before the permanent seam is sewn.'],
-  ['What makes backstitch useful for a seam?', 'It creates a strong, connected line of stitches', 'It removes the need for thread', 'It is used to cut cloth', 'It measures the edge of fabric', 'Backstitch forms a sturdy line by bringing each stitch back toward the previous one.'],
-  ['What is satin stitch commonly used for?', 'Filling in a design with stitches', 'Joining two long fabric edges temporarily', 'Measuring a pattern', 'Storing needles', 'Satin stitch can fill an outlined shape or design with close stitches.'],
-  ['What is hemming used to finish?', 'The edge of a piece of fabric or clothing', 'The eye of a needle', 'A spool of thread', 'A pincushion cover only', 'A hem folds and sews an edge to give the fabric a neat finish.'],
-  ['What should you do with a needle when you pause sewing?', 'Put it in a safe holder or pincushion', 'Leave it hidden in the fabric', 'Set it on the floor', 'Hold it in your mouth', 'Store needles in a safe place such as a pincushion when they are not being used.'],
-  ['What should you check before sewing with a needle?', 'Choose a needle suitable for the fabric and task', 'Make sure it is bent', 'Remove its eye', 'Use it without thread for every stitch', 'The appropriate needle size depends on the fabric and sewing task.']
-  ,['Why is machine sewing useful?', 'It can make stitches quickly and evenly', 'It removes the need to plan a project', 'It makes every fabric waterproof', 'It repairs clothes without thread', 'A sewing machine can help make neat stitches more quickly than sewing by hand.']
-  ,['What should you do before operating a sewing machine?', 'Learn the correct steps and ask an adult or teacher for guidance', 'Place your fingers under the needle', 'Start it before the fabric is ready', 'Pull the power cord to move it', 'Learning the correct steps and getting guidance helps you use a machine safely.']
-  ,['Where should your fingers stay while machine sewing?', 'A safe distance from the moving needle', 'Directly under the needle', 'Between the machine belt and wheel', 'On the power plug', 'Keep fingers clear of the moving needle while guiding the fabric carefully.']
-  ,['What should you do before adjusting or cleaning a sewing machine?', 'Turn it off and follow an adult’s safety instructions', 'Keep the machine running', 'Reach under the needle while it moves', 'Pull the fabric sharply', 'The machine should be off before adjustments or cleaning to reduce the risk of injury.']
-  ,['Why should you practice machine sewing on scrap fabric first?', 'To check the stitch and practice guiding the fabric', 'To make the machine heavier', 'To avoid learning how the machine works', 'To use up all the thread', 'A practice piece lets you check the stitch and control before sewing the actual project.']
-  ,['What is a safe way to guide fabric through a sewing machine?', 'Guide it gently without pushing or pulling near the needle', 'Pull it quickly toward your body', 'Hold it beneath the moving needle', 'Twist it around the machine wheel', 'Gentle guiding helps the machine feed fabric safely and evenly.']
-  ,['What should you do if the sewing machine makes an unfamiliar sound or stops working?', 'Stop and ask an adult or teacher for help', 'Reach inside while it is running', 'Force the wheel to turn', 'Keep sewing faster', 'Stop using the machine and get help rather than trying an unsafe repair.']
-  ,['What is one way sewing can help a family?', 'It can help repair clothing and make useful household items', 'It makes clothes impossible to wash', 'It removes the need to care for belongings', 'It causes every fabric to tear', 'Sewing skills can be used to mend clothing and create practical items.']
-  ,['What should you do after finishing a machine-sewing activity?', 'Turn off the machine and return tools safely', 'Leave the machine running unattended', 'Leave needles and pins on the floor', 'Pull the plug by yanking the cord', 'Switching off the machine and storing tools properly helps keep the work area safe.']
-  ,['What is even basting?', 'Temporary stitches made with about equal spacing', 'A permanent decorative stitch', 'A way to cut fabric', 'A tool for measuring a sleeve', 'Even basting uses stitches that are spaced regularly to hold fabric temporarily.']
-  ,['What is uneven basting?', 'Temporary stitches with different lengths or spacing', 'A row of buttons', 'A finished hem', 'A method of sharpening scissors', 'Uneven basting uses stitches that are not all the same length.']
-  ,['What direction do slanting basting stitches take?', 'They slant diagonally across the fabric', 'They form a circle around a button', 'They run only along the selvedge', 'They cut through the cloth', 'Slanting basting uses diagonal stitches to hold fabric temporarily.']
-  ,['What are buttons, snaps, and hook-and-eye fasteners used for?', 'Opening and closing parts of clothing', 'Measuring fabric length', 'Keeping needles sharp', 'Cutting thread', 'These sewing accessories help fasten parts of clothing.']
-  ,['Why should sewing accessories be kept in the sewing kit?', 'So small items are organized and easier to find', 'So they can be mixed with food', 'So they are scattered on the floor', 'So they become part of the fabric', 'A sewing box keeps small accessories together and ready for use.']
-  ,['What should you do before cutting fabric for a project?', 'Measure and mark the fabric carefully', 'Cut first and measure afterward', 'Wet the fabric and pull it apart', 'Remove all the thread from the sewing kit', 'Careful measuring before cutting helps make fabric pieces the intended size.']
-  ,['Why should the folded edge of a hem be stitched evenly?', 'To make the finished edge neat and secure', 'To make the garment impossible to wear', 'To hide the sewing tools', 'To loosen the fabric', 'Even stitches help keep a hem neat and secure.']
-  ,['What is one benefit of repairing a small tear early?', 'It can keep the damage from becoming larger', 'It makes the tear spread faster', 'It removes the need for any stitching', 'It makes the fabric disappear', 'Repairing damage early can help prevent a small tear from getting worse.']
-  ,['Why is it helpful to practice a stitch on spare fabric?', 'You can check the stitch before sewing the actual garment', 'It makes the needle blunt', 'It replaces the need to measure', 'It permanently fixes the machine', 'A practice piece lets you check your stitch and technique before working on the garment.']
-  ,['What should you do if your hair or loose sleeves could reach a sewing machine?', 'Secure them and ask an adult to check before sewing', 'Move closer to the needle', 'Let them hang near moving parts', 'Wrap them around the hand wheel', 'Loose items should be kept away from moving parts for safety.']
-  ,['Should a sewing machine be left running when nobody is using it?', 'No, turn it off when it is not being used', 'Yes, so it stays ready', 'Yes, even when everyone leaves the room', 'Only if fabric is under the needle', 'Turn off the machine when it is not in use.']
-  ,['Which task is an example of a simple household sewing project?', 'Making a useful cloth item by following project steps', 'Changing a spreadsheet formula', 'Repairing an electrical outlet', 'Sharpening a kitchen knife', 'The lesson objective includes making a simple household item using a sewing machine.']
-  ,['Why should a sewing machine be used with care and attention?', 'Its needle and moving parts can cause injury', 'It is made only for storing thread', 'It cannot be switched off', 'It works only when someone pulls the cord', 'Careful use helps prevent accidents around the moving needle and machine parts.']
-  ,['What is pananahi used for?', 'Making or repairing clothing and useful fabric items', 'Changing a spreadsheet cell', 'Measuring a room wall', 'Polishing sewing scissors', 'Panahi is the skill of sewing fabric to make or repair useful items.']
-  ,['What should you do with the thread at the end of a hand-sewn line?', 'Secure it so the stitches do not come loose', 'Leave it long and tangled', 'Pull out every stitch', 'Cut the fabric beside the seam', 'Securing the thread helps keep the finished stitches in place.']
-  ,['Why should the needle and thread suit the fabric being sewn?', 'The right match helps make sewing easier and protects the fabric', 'It makes measuring unnecessary', 'It changes the color of the fabric', 'It removes the need to make stitches', 'Choosing a suitable needle and thread helps create stitches without unnecessary damage to the cloth.']
+// ── Makabayan 4: Pointers to Review (Yunit II–III) — 40 questions ──
+addTopicQuestions('Makabayan', 'Yunit II • Aralin 1: Pinagkukunang Yaman', [
+  ['Ano ang mga pinagkukunang yaman?', 'Mga bagay na nagmumula sa kalikasan na ginagamit ng tao upang matugunan ang pangangailangan', 'Mga bagay na ginagawa lamang sa pabrika', 'Mga produktong palaging inaangkat mula sa ibang bansa', 'Mga bagay na hindi kailanman nagagamit ng tao', 'Ang pinagkukunang yaman ay nagmumula sa kalikasan at ginagamit ng tao sa pang-araw-araw na pamumuhay.'],
+  ['Alin sa mga sumusunod ang naibabalik o renewable na pinagkukunang yaman?', 'Sikat ng araw', 'Petrolyo', 'Natural gas', 'Uling', 'Patuloy na nagbibigay ng enerhiya ang araw kaya itinuturing itong renewable.'],
+  ['Alin sa mga sumusunod ang hindi naibabalik o nonrenewable na pinagkukunang yaman?', 'Petrolyo', 'Tubig', 'Hangin', 'Sikat ng araw', 'Milyon-milyong taon ang kailangan upang mabuo ang petrolyo, kaya nauubos ito kapag patuloy na kinuha.'],
+  ['Alin ang halimbawa ng yamang tubig?', 'Isda', 'Palay', 'Ginto', 'Bakal', 'Isda at iba pang lamang-dagat ang mga yamang nagmumula sa tubig.'],
+  ['Alin ang halimbawa ng yamang mineral?', 'Ginto', 'Hipon', 'Puno ng niyog', 'Palay', 'Ginto, tanso, at bakal ay mina mula sa lupa kaya yamang mineral ang mga ito.'],
+  ['Bakit mahalaga ang kagubatan?', 'Nagbibigay ito ng tirahan sa mga hayop at tumutulong pigilan ang pagguho ng lupa', 'Pinapataas nito ang dami ng basura sa kapaligiran', 'Pinipigilan nito ang pag-ulan sa bansa', 'Ginagawa nitong maalat ang tubig sa ilog', 'Mahalaga ang kagubatan dahil nagsisilbi itong tirahan, pinagkukunan ng pagkain, at proteksiyon laban sa pagguho at baha.'],
+  ['Ano ang pangunahing dahilan ng pagkaubos ng mga pinagkukunang yaman?', 'Labis at hindi wastong paggamit ng mga ito', 'Pagbibigay ng edukasyon sa mamamayan', 'Pagtatanim ng mga bagong puno', 'Pagbabawas ng basura sa kapaligiran', 'Kapag labis na kinukuha at hindi ginagamit nang wasto ang mga likas na yaman, mabilis silang nauubos o nasisira.'],
+  ['Paano makatutulong ang isang mag-aaral sa pangangalaga ng likas na yaman?', 'Sa pamamagitan ng paghihiwalay ng basura at pagtitipid sa tubig at papel', 'Sa pamamagitan ng pagtatapon ng basura sa ilog', 'Sa pamamagitan ng pagputol ng mga puno sa kagubatan', 'Sa pamamagitan ng pag-iwan ng gripo na bukas', 'Maliliit na gawi tulad ng pagreresiklo at pagtitipid ay malaki ang naitutulong sa kalikasan.']
+]);
+
+addTopicQuestions('Makabayan', 'Yunit II • Aralin 2: Gawaing Pangkabuhayan', [
+  ['Ano ang gawaing pangkabuhayan?', 'Mga gawaing nagbibigay ng kita at tumutugon sa pangangailangan ng tao', 'Mga gawaing walang kinalaman sa pamumuhay', 'Mga larong ginagawa tuwing bakasyon', 'Mga pagdiriwang sa paaralan', 'Ang gawaing pangkabuhayan ay tumutulong sa tao na kumita at matugunan ang kanyang mga pangangailangan.'],
+  ['Alin ang gawaing pangkabuhayan sa sektor ng agrikultura?', 'Pagtatanim ng palay', 'Pagmimina ng ginto', 'Pagmamanupaktura ng sasakyan', 'Paggawa ng pelikula', 'Agrikultura ang sektor na tumutugon sa pagtatanim at pag-aalaga ng hayop.'],
+  ['Ano ang pangunahing kinikita ng mga mangingisda?', 'Pagbebenta ng isda at iba pang yamang dagat', 'Pagbebenta ng mga ginintuang alahas', 'Pag-aani ng palay sa bukid', 'Pagtatayo ng mga gusali', 'Ang mga mangingisda ay kumikita mula sa paghuli at pagbebenta ng isda at iba pang lamang-dagat.'],
+  ['Alin ang kabilang sa sektor ng industriya?', 'Paggawa ng mga produkto sa pabrika', 'Pagtuturo sa paaralan', 'Pagpapagamot sa ospital', 'Pag-iigib ng tubig sa balon', 'Industriya ang sektor na nagpoproseso ng hilaw na materyal at gumagawa ng mga produkto sa pabrika.'],
+  ['Alin ang halimbawa ng sektor ng serbisyo?', 'Pagbibigay ng serbisyo ng guro sa paaralan', 'Pag-aani ng niyog', 'Pagmimina ng karbon', 'Paggawa ng sapatos sa pabrika', 'Sektor ng serbisyo ang mga gawaing nagbibigay ng serbisyo tulad ng pagtuturo, pagpapagamot, at paglilingkod.'],
+  ['Bakit mahalaga ang bawat sektor ng ekonomiya?', 'Nagtutulungan sila upang matugunan ang iba-ibang pangangailangan ng bansa', 'Kailangan lamang ang sektor ng agrikultura', 'Ang isang sektor ay sapat na para sa lahat', 'Hindi kailangan ang mga manggagawa sa bansa', 'Magkakaugnay ang agrikultura, industriya, at serbisyo; kailangan ng bansa ang lahat ng ito.'],
+  ['Ano ang papel ng pamahalaan sa mga gawaing pangkabuhayan?', 'Nagbibigay ito ng patnubay, imprastruktura, at suporta sa mga manggagawa at negosyo', 'Pinipigilan nito ang lahat ng negosyo', 'Pinagbabawal nito ang kalakalan', 'Inaalis nito ang mga hanapbuhay ng tao', 'Tinutulungan ng pamahalaan ang mga sektor sa pamamagitan ng mga batas, imprastruktura, at programa para sa kabuhayan.'],
+  ['Alin ang halimbawa ng gawaing pangkabuhayan sa pamayanan?', 'Pagtitinda ng gulay sa palengke', 'Panonood ng telebisyon buong araw', 'Pagtatapon ng basura sa kalsada', 'Paglalaro sa plaza', 'Ang pagtitinda sa palengke ay isang gawaing pangkabuhayan na nagbibigay ng kita sa pamilya.']
+]);
+
+addTopicQuestions('Makabayan', 'Yunit II • Aralin 3: Likas-kayang Pag-unlad', [
+  ['Ano ang likas-kayang pag-unlad?', 'Pag-unlad na tumutugon sa pangangailangan ngayon nang hindi sinisira ang kakayahan ng susunod na henerasyon', 'Pag-unlad na nag-aalis ng lahat ng likas na yaman', 'Pag-unlad na pinipigilan ang pagtatanim', 'Pag-unlad na nagpapataas ng polusyon', 'Ang likas-kayang pag-unlad ay nagbibigay-pansin sa pangangailangan ng kasalukuyan at ng susunod na henerasyon.'],
+  ['Alin ang hamon sa likas-kayang pag-unlad?', 'Polusyon sa hangin at tubig', 'Pagbibigay ng edukasyon', 'Pagtatanim ng mga puno', 'Paglilinis ng mga ilog', 'Ang polusyon ay nakakasira sa kalikasan at sa kalusugan ng mga tao, kaya hamon ito sa likas-kayang pag-unlad.'],
+  ['Ano ang epekto ng labis na pagputol ng puno?', 'Pagguho ng lupa at madalas na pagbaha', 'Dagdag na malinis na hangin', 'Pagdami ng mga isda sa ilog', 'Pagbaba ng temperatura sa lahat ng lugar', 'Kapag wala nang punong humahawak sa lupa, madaling gumuho ang lupa at tumaas ang panganib ng baha.'],
+  ['Ano ang climate change o pagbabago ng klima?', 'Pangmatagalang pagbabago sa kalagayan ng panahon sa buong mundo', 'Pagbabago ng damit tuwing Pasko', 'Paglipat ng bahay ng isang pamilya', 'Pagtaas ng presyo ng mga bilihin', 'Ang climate change ay tumutukoy sa pangmatagalang pagbabago ng temperatura at panahon sa mundo.'],
+  ['Paano mababawasan ang basura sa pamayanan?', 'Sa pamamagitan ng reduce, reuse, at recycle', 'Sa pamamagitan ng pagsusunog ng lahat ng basura', 'Sa pamamagitan ng pagtatapon ng basura sa dagat', 'Sa pamamagitan ng pagbili ng higit pang gamit', 'Ang pagbawas, muling paggamit, at pagreresiklo ay nakababawas ng basurang napupunta sa kalikasan.'],
+  ['Bakit mahalaga ang malinis na tubig?', 'Kailangan ito para sa kalusugan at pang-araw-araw na kabuhayan', 'Ginagamit ito upang mapataas ang polusyon', 'Kailangan ito upang masira ang mga pananim', 'Ginagamit ito upang moubos ang mga isda', 'Ang malinis na tubig ay kailangan sa pag-inom, pagluluto, paglilinis, at sa mga gawaing pangkabuhayan.'],
+  ['Alin ang hindi mabuting gawain sa kalikasan?', 'Pagtatapon ng basura sa ilog', 'Paghihiwalay ng nabubulok at di-nabubulok na basura', 'Pagtatanim ng puno', 'Paglilinis ng kapaligiran', 'Ang pagtatapon ng basura sa ilog ay nagdudumi sa tubig at nakakasira sa mga hayop at halaman.'],
+  ['Paano makatutulong ang pamayanan sa likas-kayang pag-unlad?', 'Sa pamamagitan ng sama-samang pagtatanim ng puno at paglilinis ng kapaligiran', 'Sa pamamagitan ng pagtatayo ng mas maraming pabrikang nagdudumi', 'Sa pamamagitan ng paghuli ng lahat ng isda', 'Sa pamamagitan ng pagputol ng lahat ng puno', 'Ang sama-samang pagkilos ng pamayanan ay malaking tulong upang mapanatili ang kalinisan at likas na yaman.']
+]);
+
+addTopicQuestions('Makabayan', 'Yunit II • Aralin 4: Pambansang Kita', [
+  ['Ano ang pambansang kita?', 'Kabuuang kita ng bansa mula sa mga kalakal at serbisyo sa loob ng isang taon', 'Kita lamang ng isang pamilya', 'Halaga ng mga produkto sa isang tindahan', 'Buwis na binabayaran ng isang tao', 'Ang pambansang kita ay sumusukat sa kabuuang kinikita ng bansa mula sa mga kalakal at serbisyo.'],
+  ['Ano ang ibig sabihin ng GDP?', 'Gross Domestic Product o kabuuang halaga ng kalakal at serbisyong ginawa sa loob ng bansa', 'Gross National Product o kita ng mga mamamayan sa labas ng bansa', 'Government Development Plan o plano ng pamahalaan', 'General Duty Payment o bayad sa customs', 'Ang GDP ay ang kabuuang halaga ng mga kalakal at serbisyong ginawa sa loob ng bansa sa isang taon.'],
+  ['Ano ang GNP?', 'Gross National Product o kabuuang kita ng mga mamamayan ng bansa, kasama ang kita sa labas ng bansa', 'Gross Domestic Product o kita lamang ng mga dayuhan', 'General National Price o presyo ng mga bilihin', 'Government National Program o programa ng pamahalaan', 'Ang GNP ay sumusukat sa kita ng mga mamamayan ng bansa kahit sila ay nasa labas ng bansa.'],
+  ['Bakit mahalaga ang pambansang kita?', 'Sumusukat ito sa kalagayan ng ekonomiya at tumutulong sa pagpaplano ng pamahalaan', 'Pinipigilan nito ang kalakalan sa bansa', 'Inaalis nito ang pangangailangan sa buwis', 'Pinabababa nito ang bilang ng manggagawa', 'Sa pamamagitan ng pambansang kita, nalalaman ng pamahalaan kung lumalago o bumabagsak ang ekonomiya.'],
+  ['Alin ang pinagmumulan ng pambansang kita?', 'Buwis, kita ng mga negosyo, at kita mula sa kalakalan', 'Hangin at sikat ng araw lamang', 'Mga larong pambata', 'Mga basurang itinatapon', 'Kabilang sa pinagmumulan ng pambansang kita ang buwis, kita ng mga negosyo, at kalakalan sa loob at labas ng bansa.'],
+  ['Ano ang epekto ng paglago ng pambansang kita?', 'Nagkakaroon ng mas maraming pagkakataon sa trabaho at serbisyo', 'Bumababa ang kita ng mga tao', 'Nawawala ang lahat ng negosyo', 'Tumitigil ang kalakalan ng bansa', 'Kapag lumalago ang pambansang kita, mas maraming trabaho at serbisyo ang maaaring ibigay sa mamamayan.'],
+  ['Ano ang eksport?', 'Produktong ibinebenta ng bansa sa ibang bansa', 'Produktong binibili ng bansa mula sa ibang bansa', 'Buwis na binabayaran ng turista', 'Halaga ng perang nalikom sa simbahan', 'Ang eksport ay mga produktong gawa sa bansa na ibinebenta sa ibang bansa.'],
+  ['Ano ang import?', 'Produktong binibili ng bansa mula sa ibang bansa', 'Produktong ibinebenta ng bansa sa ibang bansa', 'Kita ng mga manggagawa sa pabrika', 'Buwis sa mga kalakal na lokal', 'Ang import ay mga produktong binibili ng bansa mula sa ibang bansa upang magamit o ipagbili.']
+]);
+
+addTopicQuestions('Makabayan', 'Yunit III • Aralin 1: Elemento ng Pagkabansa', [
+  ['Ano ang pagkabansa?', 'Pagiging isang bansa na may sariling teritoryo, mamamayan, pamahalaan, at soberanya', 'Pagiging isang malaking lungsod lamang', 'Pagiging kolonya ng ibang bansa', 'Pagiging isang pribadong negosyo', 'Ang pagkabansa ay ang pagiging isang ganap na bansa na may sariling mga elemento at pamahalaan.'],
+  ['Alin sa mga sumusunod ang isa sa apat na elemento ng pagkabansa?', 'Soberanya', 'Kalendaryo', 'Panahon', 'Transportasyon', 'Ang apat na elemento ng pagkabansa ay teritoryo, mamamayan, pamahalaan, at soberanya.'],
+  ['Ano ang teritoryo?', 'Lupain, tubig, at himpapawid na nasa ilalim ng kapangyarihan ng bansa', 'Mga gusaling pag-aari ng pribadong tao', 'Mga produkto na inaangkat mula sa ibang bansa', 'Mga batas ng isang barangay lamang', 'Ang teritoryo ay ang sakop na lupain, tubig, at himpapawid ng isang bansa.'],
+  ['Sino ang tinatawag na mamamayan?', 'Mga taong naninirahan sa bansa at may mga karapatan at tungkulin dito', 'Mga turistang bumibisita lamang sandali', 'Mga dayuhang negosyante na walang permit', 'Mga hayop na naninirahan sa kagubatan', 'Ang mamamayan ay mga taong kabilang sa bansa at may karapatan at tungkulin dito.'],
+  ['Ano ang pamahalaan?', 'Institusyong nagpapatupad ng batas at namamahala sa bansa', 'Samahan ng mga mag-aaral sa paaralan', 'Pribadong kumpanyang nagbebenta ng pagkain', 'Grupo ng mga turista sa parke', 'Ang pamahalaan ang namamahala at nagpapatupad ng mga batas para sa kaayusan ng bansa.'],
+  ['Ano ang soberanya?', 'Kalayaan ng bansa na mamahala sa sarili nang walang panghihimasok ng ibang bansa', 'Pagkakaroon ng maraming watawat', 'Pag-asa sa desisyon ng ibang bansa', 'Pagkuha ng tulong mula sa ibang bansa', 'Ang soberanya ay ang kalayaan ng bansa na gumawa ng sariling desisyon at mamahala sa sarili.'],
+  ['Alin ang simbolo ng pagkabansa ng Pilipinas?', 'Pambansang watawat', 'Dayuhang salapi', 'Produktong inaangkat', 'Brand ng sapatos', 'Ang pambansang watawat ay simbolo ng pagkabansa at nagpapakita ng pagmamahal sa bansa.'],
+  ['Paano maipapakita ng mag-aaral ang pagmamahal sa bansa?', 'Sa pamamagitan ng paggalang sa watawat at pagtupad sa mga tungkulin bilang mamamayan', 'Sa pamamagitan ng pagtapon ng basura sa kalsada', 'Sa pamamagitan ng paglabag sa batas trapiko', 'Sa pamamagitan ng paghamak sa sariling wika', 'Ang paggalang sa watawat at pagsunod sa mga tungkulin ay paraan ng pagpapakita ng pagmamahal sa bansa.']
+]);
+
+addTopicQuestions('HELE', 'Panahi: Mga Kagamitan at Tahi', [
+  ['Ano ang layunin ng kit ng pananahi?', 'Upang mapagsama-sama at maging handa ang mga kagamitan sa pananahi', 'Upang patalasin ang gunting', 'Upang hugasan ang tela', 'Upang lagyan ng mga natapos na damit', 'Iniimbak sa kit ng pananahi ang mga kagamitang kailangan sa pananahi upang madaling mahanap kapag kailangan.'],
+  ['Ano ang karayom?', 'Karagamitang matulis na may butas na ginagamit sa pagtahi ng tela', 'Lalagyan ng mga aspile', 'Kagamitan sa pagsukat ng tela', 'Maliit na gunting', 'Ang karayom ay kagamitang matulis na may butas sa dulo, ginagamit kasama ng sinulid sa pagtahi ng tela.'],
+  ['Bakit dapat itago ang karayom sa ligtas na lugar kapag hindi ginagamit?', 'Upang maiwasan ang aksidenteng pagtusok at hindi ito mawala', 'Upang pumulpol ito', 'Upang humaba ang sinulid', 'Upang mabasa ang tela', 'Matulis ang karayom, kaya dapat itong itago nang maayos pagkatapos magtahi.'],
+  ['Saan ginagamit ang aspile sa pananahi?', 'Upang pansamantalang hawakan ang tela sa lugar', 'Upang putulin ang sinulid', 'Upang sukatin ang laylayan', 'Upang protektahan ang daliri mula sa karayom', 'Ang aspile ay pansamantalang nagdudugtong sa mga piraso ng tela bago o habang nagtatahi.'],
+  ['Saan dapat itago ang mga aspile pagkatapos gamitin?', 'Sa pincushion', 'Sa sahig', 'Sa bulsa na walang lalagyan', 'Sa loob ng makinang panahi', 'Ang pincushion ay nag-iingat ng mga aspile nang magkakasama at tumutulong upang hindi sila mawala o magkalat.'],
+  ['Ano ang pinoprotektahan ng didal?', 'Ang daliring nagtutulak ng karayom sa tela', 'Ang telang sinusukat', 'Ang sinulid na nagkakagulo', 'Ang gunting mula sa kalawang', 'Ang didal ay nagpoprotekta sa daliri habang itinutulak ang karayom sa tela.'],
+  ['Aling kagamitan ang ginagamit sa pagsukat ng tela?', 'Panukat na tape o ruler', 'Pincushion', 'Didal', 'Rolyo ng sinulid', 'Ang panukat na tape o ruler ay ginagamit sa pagsukat ng tela at mga bahaging tinatahi.'],
+  ['Aling kagamitan ang ginagamit sa pagputol ng tela?', 'Gunting sa pananahi', 'Pincushion', 'Panukat na tape', 'Didal', 'Ang gunting na ginawa para sa pananahi ay ginagamit sa pagputol ng tela at sinulid.'],
+  ['Ano ang running stitch?', 'Simpleng tahi sa kamay na ginagawa sa paulit-ulit na pagpasok at paglabas ng karayom', 'Tahing ginagamit lamang sa paglalagay ng butones', 'Paraan ng pagsukat ng tahi', 'Paraan ng pagputol ng tela', 'Ang running stitch ay pangunahing tahi sa kamay na ginagawa sa pagpasok at paglabas ng karayom sa isang linya.'],
+  ['Bakit ginagamit ang basting stitch?', 'Upang pansamantalang pagdugtungin ang mga piraso ng tela bago ang permanenteng pananahi', 'Upang palamutihan ang natapos na butones', 'Upang sukatin ang manggas', 'Upang putulin ang tuwid na gilid', 'Pansamantalang pinagdudugtong ng basting ang tela upang manatili ito sa lugar bago tahiin ang permanenteng tahi.'],
+  ['Bakit kapaki-pakinabang ang backstitch para sa isang tahi?', 'Nakalilikha ito ng matibay at tuloy-tuloy na linya ng mga tahi', 'Inaalis nito ang pangangailangan ng sinulid', 'Ginagamit ito sa pagputol ng tela', 'Sinusukat nito ang gilid ng tela', 'Ang backstitch ay bumubuo ng matibay na linya sa pamamagitan ng pagbabalik ng bawat tahi patungo sa nauna.'],
+  ['Para saan karaniwang ginagamit ang satin stitch?', 'Upang punan ng mga tahi ang isang disenyo', 'Upang pansamantalang pagdugtungin ang dalawang mahabang gilid ng tela', 'Upang sukatin ang pattern', 'Upang itago ang mga karayom', 'Ang satin stitch ay maaaring punan ng magkakadikit na tahi ang isang nakaguhit na hugis o disenyo.'],
+  ['Ano ang tinatapos ng hemming?', 'Ang gilid ng isang piraso ng tela o damit', 'Ang butas ng karayom', 'Ang rolyo ng sinulid', 'Ang takip ng pincushion lamang', 'Ang hem ay nagtitiklop at nagtatahi sa gilid upang maging maayos ang itsura ng tela.'],
+  ['Ano ang dapat mong gawin sa karayom kapag huminto ka sa pagtahi?', 'Ilagay ito sa ligtas na lalagyan o pincushion', 'Iwanan itong nakatago sa tela', 'Ilagay ito sa sahig', 'Hawakan ito sa bibig', 'Itago ang mga karayom sa ligtas na lugar tulad ng pincushion kapag hindi ginagamit.'],
+  ['Ano ang dapat mong suriin bago magtahi gamit ang karayom?', 'Pumili ng karayom na angkop sa tela at sa gawain', 'Tiyakin na ito ay baluktot', 'Alisin ang butas nito', 'Gamitin ito nang walang sinulid sa bawat tahi', 'Depende sa laki at uri ng tela at gawain ang angkop na karayom.'],
+  ['Bakit kapaki-pakinabang ang pananahi gamit ang makina?', 'Mabilis at pantay-pantay itong nakakagawa ng mga tahi', 'Inaalis nito ang pangangailangang magplano ng proyekto', 'Ginagawa nitong hindi tinatablan ng tubig ang lahat ng tela', 'Inaayos nito ang damit nang walang sinulid', 'Ang makinang panahi ay nakakatulong gumawa ng maayos na tahi nang mas mabilis kaysa sa manwal na pananahi.'],
+  ['Ano ang dapat mong gawin bago gamitin ang makinang panahi?', 'Pag-aralan ang tamang hakbang at humingi ng gabay sa nakatatanda o guro', 'Ilagay ang mga daliri sa ilalim ng karayom', 'Simulan ito bago pa handa ang tela', 'Hilahin ang kawad ng kuryente upang ilipat ito', 'Ang pag-aaral ng tamang hakbang at paghingi ng gabay ay tumutulong upang ligtas na magamit ang makina.'],
+  ['Saan dapat manatili ang iyong mga daliri habang nananahi gamit ang makina?', 'Sa ligtas na layo mula sa gumagalaw na karayom', 'Direkta sa ilalim ng karayom', 'Sa pagitan ng sinturon ng makina at gulong', 'Sa saksakan ng kuryente', 'Panatilihing malayo ang mga daliri sa gumagalaw na karayom habang maingat na ginagabayan ang tela.'],
+  ['Ano ang dapat mong gawin bago ayusin o linisin ang makinang panahi?', 'Patayin ito at sundin ang mga tagubilin sa kaligtasan ng nakatatanda', 'Panatilihing tumatakbo ang makina', 'Abutin ang ilalim ng karayom habang gumagalaw ito', 'Hilahin nang malakas ang tela', 'Dapat patay ang makina bago ito ayusin o linisin upang mabawasan ang panganib ng pinsala.'],
+  ['Bakit dapat munang magpraktis ng pananahi sa makina gamit ang retaso?', 'Upang suriin ang tahi at magpraktis sa paggabay sa tela', 'Upang gawing mas mabigat ang makina', 'Upang iwasang matutunan kung paano gumagana ang makina', 'Upang maubos ang lahat ng sinulid', 'Ang retaso ay nagbibigay-daan upang suriin ang tahi at kontrol bago tahiin ang aktuwal na proyekto.'],
+  ['Ano ang ligtas na paraan ng paggabay sa tela sa makinang panahi?', 'Gabayan ito nang marahan nang hindi nagtutulak o humihila malapit sa karayom', 'Hilahin ito nang mabilis patungo sa iyong katawan', 'Hawakan ito sa ilalim ng gumagalaw na karayom', 'Ipaikot ito sa gulong ng makina', 'Ang marahang paggabay ay tumutulong upang ligtas at pantay na maipasok ng makina ang tela.'],
+  ['Ano ang dapat mong gawin kung ang makinang panahi ay gumawa ng kakaibang tunog o tumigil sa paggana?', 'Huminto at humingi ng tulong sa nakatatanda o guro', 'Abutin ang loob habang tumatakbo ito', 'Pilitin ang gulong na umikot', 'Ipagpatuloy ang pananahi nang mas mabilis', 'Itigil ang paggamit ng makina at humingi ng tulong sa halip na subukang mag-ayos nang walang katiyakan.'],
+  ['Ano ang isang paraan upang makatulong ang pananahi sa pamilya?', 'Nakakatulong itong mag-ayos ng damit at gumawa ng kapaki-pakinabang na gamit sa bahay', 'Ginagawa nitong imposibleng labhan ang damit', 'Inaalis nito ang pangangailangang alagaan ang mga gamit', 'Pinapunit nito ang bawat tela', 'Maaaring gamitin ang kasanayan sa pananahi upang mag-ayos ng damit at gumawa ng praktikal na mga gamit.'],
+  ['Ano ang dapat mong gawin pagkatapos ng gawaing pananahi gamit ang makina?', 'Patayin ang makina at ibalik ang mga kagamitan nang maayos', 'Iwanang tumatakbo ang makina nang walang tao', 'Iwanan ang mga karayom at aspile sa sahig', 'Hilahin ang saksak nang biglaan sa kawad', 'Ang pagpatay ng makina at maayos na pagtatago ng kagamitan ay tumutulong upang mapanatiling ligtas ang lugar.'],
+  ['Ano ang even basting?', 'Pansamantalang mga tahi na halos pantay ang agwat', 'Permanenteng pampalamuting tahi', 'Paraan ng pagputol ng tela', 'Kagamitan sa pagsukat ng manggas', 'Ang even basting ay gumagamit ng mga tahing regular ang agwat upang pansamantalang hawakan ang tela.'],
+  ['Ano ang uneven basting?', 'Pansamantalang mga tahi na magkakaiba ang haba o agwat', 'Isang hilera ng mga butones', 'Natapos na laylayan', 'Paraan ng pagpatalas ng gunting', 'Ang uneven basting ay gumagamit ng mga tahing hindi pare-pareho ang haba.'],
+  ['Anong direksyon ang tinatahak ng slanting basting stitches?', 'Pahilis silang tumatawid sa tela', 'Bumubuo sila ng bilog sa paligid ng butones', 'Tumatahak lamang sila sa selvedge', 'Pinupunit nila ang tela', 'Ang slanting basting ay gumagamit ng pahilis na tahi upang pansamantalang hawakan ang tela.'],
+  ['Para saan ginagamit ang butones, snaps, at hook-and-eye fasteners?', 'Sa pagbubukas at pagsasara ng mga bahagi ng damit', 'Sa pagsukat ng haba ng tela', 'Sa pagpapanatiling matalas ng karayom', 'Sa pagputol ng sinulid', 'Ang mga kagamitang ito ay tumutulong sa pagkabit ng mga bahagi ng damit.'],
+  ['Bakit dapat itago ang mga kagamitan sa pananahi sa loob ng kit?', 'Upang maayos ang maliliit na gamit at madali silang mahanap', 'Upang mahalo sila sa pagkain', 'Upang magkalat sila sa sahig', 'Upang maging bahagi sila ng tela', 'Ang kahon ng pananahi ay nag-iingat ng maliliit na kagamitan nang magkakasama at handa sa paggamit.'],
+  ['Ano ang dapat mong gawin bago putulin ang tela para sa isang proyekto?', 'Sukatin at markahan nang maingat ang tela', 'Putulin muna at sukatin pagkatapos', 'Basain ang tela at punitin', 'Alisin ang lahat ng sinulid sa kit ng pananahi', 'Ang maingat na pagsukat bago putulin ay tumutulong upang maging tamang sukat ang mga piraso ng tela.'],
+  ['Bakit dapat tahiin nang pantay ang nakatuping gilid ng laylayan?', 'Upang maging maayos at matibay ang natapos na gilid', 'Upang maging imposibleng isuot ang damit', 'Upang itago ang mga kagamitan sa pananahi', 'Upang lumuwag ang tela', 'Ang pantay na tahi ay tumutulong upang mapanatiling maayos at matibay ang laylayan.'],
+  ['Ano ang isang benepisyo ng maagang pag-ayos ng maliit na punit?', 'Napipigilan nitong lumaki pa ang sira', 'Pinapabilis nitong lumaganap ang punit', 'Inaalis nito ang pangangailangan ng anumang tahi', 'Pinapawala nito ang tela', 'Ang maagang pag-ayos ng sira ay tumutulong upang hindi ito lumala.'],
+  ['Bakit nakakatulong ang magpraktis ng tahi sa retaso?', 'Maaari mong suriin ang tahi bago tahiin ang aktuwal na damit', 'Pinupulpol nito ang karayom', 'Pinapalitan nito ang pangangailangang magsukat', 'Inaayos nito nang permanente ang makina', 'Ang retaso ay nagbibigay-daan upang suriin ang iyong tahi at teknik bago magtrabaho sa damit.'],
+  ['Ano ang dapat mong gawin kung ang iyong buhok o maluwag na manggas ay maaaring umabot sa makinang panahi?', 'I-secure ang mga ito at ipasuri sa nakatatanda bago magtahi', 'Lumapit pa sa karayom', 'Hayaang nakabitin malapit sa gumagalaw na bahagi', 'Balutin ang mga ito sa gulong ng kamay', 'Dapat ilayo ang mga maluwag na bagay sa gumagalaw na bahagi para sa kaligtasan.'],
+  ['Dapat bang iwanang tumatakbo ang makinang panahi kapag walang gumagamit?', 'Hindi, patayin ito kapag hindi ginagamit', 'Oo, upang manatili itong handa', 'Oo, kahit umalis ang lahat sa silid', 'Kung may tela lamang sa ilalim ng karayom', 'Patayin ang makina kapag hindi ito ginagamit.'],
+  ['Aling gawain ang halimbawa ng simpleng proyekto sa pananahi sa bahay?', 'Paggawa ng kapaki-pakinabang na gamit sa tela sa pagsunod sa mga hakbang ng proyekto', 'Pagbabago ng formula sa spreadsheet', 'Pag-ayos ng saksakan ng kuryente', 'Pagpatalas ng kutsilyo sa kusina', 'Kabilang sa layunin ng aralin ang paggawa ng simpleng gamit sa bahay gamit ang makinang panahi.'],
+  ['Bakit dapat gamitin ang makinang panahi nang may pag-iingat at pansin?', 'Maaaring makasugat ang karayom at mga gumagalaw na bahagi nito', 'Ginawa lamang ito para maglagay ng sinulid', 'Hindi ito maaaring patayin', 'Gumagana lamang ito kapag may humihila ng kawad', 'Ang maingat na paggamit ay tumutulong upang maiwasan ang aksidente sa paligid ng gumagalaw na karayom at mga bahagi ng makina.'],
+  ['Para saan ginagamit ang pananahi?', 'Sa paggawa o pag-ayos ng damit at kapaki-pakinabang na gamit sa tela', 'Sa pagbabago ng cell sa spreadsheet', 'Sa pagsukat ng dingding ng silid', 'Sa pagpapakintab ng gunting sa pananahi', 'Ang pananahi ay kasanayan sa pagtahi ng tela upang gumawa o mag-ayos ng kapaki-pakinabang na gamit.'],
+  ['Ano ang dapat mong gawin sa sinulid sa dulo ng manwal na tinahing linya?', 'I-secure ito upang hindi lumuwag ang mga tahi', 'Iwanan itong mahaba at magkagulo', 'Hilahin ang lahat ng tahi', 'Putulin ang tela sa tabi ng tahi', 'Ang pag-secure ng sinulid ay tumutulong upang manatili sa lugar ang natapos na mga tahi.'],
+  ['Bakit dapat tugma ang karayom at sinulid sa telang tinatahi?', 'Ang tamang tugma ay nagpapadali sa pananahi at nagpoprotekta sa tela', 'Inaalis nito ang pangangailangang magsukat', 'Binabago nito ang kulay ng tela', 'Inaalis nito ang pangangailangang magtahi', 'Ang pagpili ng angkop na karayom at sinulid ay tumutulong gumawa ng tahi nang hindi nasisira ang tela.']
 ], 'Aliezah');
 
 addTopicQuestions('AP', 'Pamahalaang Kolonyal ng Espanya', [
@@ -3448,7 +3518,7 @@ function loadQ() {
 }
 
 let audioCtx = null;
-let soundMuted = false;
+let soundMuted = true;
 const SOUND_VOLUME = 0.2;
 
 function getAudioCtx() {
@@ -3464,18 +3534,18 @@ function getAudioCtx() {
   return audioCtx;
 }
 
+function updateSoundButton() {
+  const btn = document.getElementById('sound-btn');
+  if (!btn) return;
+  btn.textContent = soundMuted ? '🔇 Muted' : '🔊 Sound ON';
+  btn.classList.toggle('muted', soundMuted);
+}
+
 function toggleSound() {
   soundMuted = !soundMuted;
   try { localStorage.setItem('quiz_quest_muted', String(soundMuted)); } catch (e) {}
-  const btn = document.getElementById('sound-btn');
-  if (soundMuted) {
-    btn.textContent = '🔇 Muted';
-    btn.classList.add('muted');
-  } else {
-    btn.textContent = '🔊 Sound ON';
-    btn.classList.remove('muted');
-    playCorrectSound();
-  }
+  updateSoundButton();
+  if (!soundMuted) playCorrectSound();
 }
 
 function playCorrectSound() {
@@ -3812,6 +3882,11 @@ function renderHistory() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
+  try {
+    const savedMuted = localStorage.getItem('quiz_quest_muted');
+    if (savedMuted !== null) soundMuted = savedMuted === 'true';
+  } catch (e) {}
+  updateSoundButton();
   renderHistory();
   openProfileMenu();
 });
